@@ -14,15 +14,19 @@ window.timerComponentData = function ($wire) {
         countdownNumber: 3,
         hasRenderedAlphaTab: false,
 
-        init() {
+        async init() {
             if (this.initialized) return;
             this.initialized = true;
 
             this.secondsRemaining = this.$wire.get('timerDuration') * 60 || 0;
 
             if (this.hasAlphaTab) {
-                this.renderAlphaTab(); // render immediately
-                this.startCountdown(); // playback delayed
+                try {
+                    await this.renderAlphaTab(); // wait until playerReady before countdown
+                } catch (e) {
+                    console.error('[AlphaTab] Failed to initialize:', e);
+                }
+                this.startCountdown();
             } else {
                 this.startTimers();
             }

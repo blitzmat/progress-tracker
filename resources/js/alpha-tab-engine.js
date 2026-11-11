@@ -5,7 +5,7 @@ console.log('alphaTabEngine loaded');
 const engine = {
     api: null,
     _playRequested: false,   // prevents duplicate play calls
-    _soundfontLoaded: false,
+    _playerReady: false,     // true once playerReady has fired
 
     async render(container, settings) {
         console.log('RENDER CALLED');
@@ -41,15 +41,15 @@ const engine = {
                 console.log('RENDER FINISHED');
             });
 
-            // audio/player fully ready
+            // audio/player fully ready (soundfont decoded + score loaded)
             this.api.playerReady.on(() => {
                 console.log('PLAYER READY');
+                this._playerReady = true;
                 resolve();
             });
 
-            this.api.soundFontLoad.on(() => {
-                console.log('SOUNDFONT LOADED');
-                this._soundfontLoaded = true;
+            this.api.soundFontLoad.on((args) => {
+                console.log('SOUNDFONT LOADING', args);
             });
 
             this.api.playerStateChanged.on((s) => {
@@ -69,29 +69,25 @@ const engine = {
 
     // Call this instead of play() – it waits for the player to be ready
     playOnce(volume) {
-        console.log('playOnce called', 'api:', !this.api, '_playRequested:', this._playRequested, 'isPlaying:', this.api.playerState == alphaTab.synth.PlayerState.Playing);
-        if (!this.api || this._playRequested || this.api.playerState == alphaTab.synth.PlayerState.Playing) return;
+        console.log('playOnce called', 'api:', !!this.api, '_playRequested:', this._playRequested, '_playerReady:', this._playerReady);
+        if (!this.api || this._playRequested) return;
         this._playRequested = true;
 
         this.api.masterVolume = volume ?? 0.8;
 
-        // If the SoundFont is already decoded, start immediately
-        if (this._soundfontLoaded) {
+        // If the player is already fully ready, start immediately
+        if (this._playerReady) {
             this.api.play();
             return;
         }
 
-        // Otherwise wait for the SoundFont to finish loading
+        // Otherwise wait for the player to become ready
         const listener = () => {
-            if (this.api && !this.api.isPlaying) {
+            if (this.api) {
                 this.api.play();
             }
-            // Clean up to avoid memory leaks
-            if (this.api) {
-                this.api.soundFontLoaded.off(listener);
-            }
         };
-        this.api.soundFontLoaded.on(listener);
+        this.api.playerReady.on(listener);
     },
 
     // Basic controls
@@ -111,6 +107,7 @@ const engine = {
         this.api.destroy();
         this.api = null;
         this._playRequested = false;
+        this._playerReady = false;
     },
 };
 

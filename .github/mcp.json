@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "laravel": {
+      "type": "local",
+      "command": "/usr/bin/php",
+      "args": [
+        "/home/blitzmat/projects/progress-tracker/artisan",
+        "mcp:serve"
+      ],
+      "tools": ["*"]
+    }
+  }
+}

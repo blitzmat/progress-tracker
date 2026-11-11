@@ -8,9 +8,6 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
-                'resources/js/timer-component.js',
-                'resources/js/alpha-tab-engine.js',
-                'resources/js/activity-widget-settings.js',
             ],
             refresh: true,
         }),
@@ -20,11 +17,21 @@ export default defineConfig({
                     src: 'node_modules/@coderline/alphatab/dist/soundfont/sonivox.sf2',
                     dest: 'soundfont',
                 },
+                {
+                    // Worker and worklet must sit alongside the bundled alphatab chunk
+                    // so that new URL('./alphaTab.worker.mjs', import.meta.url) resolves correctly
+                    src: 'node_modules/@coderline/alphatab/dist/alphaTab.worker.mjs',
+                    dest: 'assets',
+                },
+                {
+                    src: 'node_modules/@coderline/alphatab/dist/alphaTab.worklet.mjs',
+                    dest: 'assets',
+                },
             ],
         }),
     ],
     optimizeDeps: {
-        exclude: ['@coderline/alphatab'],   // ← exclude alphaTab from pre-bundling
+        exclude: ['@coderline/alphatab'],   // exclude alphaTab from dev pre-bundling (uses import.meta.url internally)
     },
     build: {
         chunkSizeWarningLimit: 1300, // increase to 1 MB (optional, stops the warning)
