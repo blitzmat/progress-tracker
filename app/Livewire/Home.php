@@ -2,14 +2,22 @@
 
 namespace App\Livewire;
 
+use App\Enums\WidgetType;
+use App\Livewire\Concerns\HasTimerMode;
 use App\Models\Activity;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Home extends Component
 {
+    use HasTimerMode;
+
     public bool $timerActive = false;
+
+    public bool $timerReady = false;
 
     public int $timerDuration = 1;
 
@@ -44,6 +52,7 @@ class Home extends Component
         $this->selectedActivityName = $activity->name;
         $this->timerDuration = 1;
         $this->timerNotes = '';
+        $this->timerMode = 'duration';
 
         $alpha = $activity->getAlphaTabSetting('tex');
         $this->hasAlphaTab = ! empty($alpha);
@@ -60,12 +69,30 @@ class Home extends Component
             $this->alphaTabTimeSignature = '4/4';
         }
 
+        $this->timerReady = true;
+    }
+
+    public function startTimer(): void
+    {
+        if (! $this->timerReady || ! $this->selectedActivityForTimer) {
+            return;
+        }
+
+        $this->normalizeTimerMode();
+
+        $this->timerReady = false;
         $this->timerActive = true;
+    }
+
+    public function cancelSelection(): void
+    {
+        $this->timerReady = false;
     }
 
     public function stopTimer(): void
     {
         $this->timerActive = false;
+        $this->timerReady = false;
         $this->timerRemaining = 0;
         $this->dispatch('stop-timer');
         session()->flash('message', 'Session cancelled.');
@@ -94,22 +121,22 @@ class Home extends Component
     {
         $this->validate([
             'selectedActivityForTimer' => 'required|exists:activities,id',
-            'timerDuration' => 'required|integer|min:1|max:240',
+            'timerDuration' => $this->timerMode === 'bars' ? 'nullable' : 'required|integer|min:1|max:240',
         ]);
 
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
 
         $entry = $user->entries()->create([
             'activity_id' => $this->selectedActivityForTimer,
-            'duration' => $this->timerDuration,
+            'duration' => $this->sessionMinutes(),
             'notes' => $this->timerNotes ?: null,
             'date' => now()->format('Y-m-d'),
         ]);
 
         if ($this->hasAlphaTab) {
             $entry->widgets()->create([
-                'type' => \App\Enums\WidgetType::AlphaTab,
+                'type' => WidgetType::AlphaTab,
                 'label' => 'AlphaTab Exercise',
                 'settings' => [
                     'tex' => $this->alphaTabTex,
@@ -124,7 +151,7 @@ class Home extends Component
         $this->reset(['hasAlphaTab', 'alphaTabTex', 'alphaTabTempo', 'alphaTabVolume', 'alphaTabTimeSignature']);
     }
 
-    public function render(): \Illuminate\View\View
+    public function render(): View
     {
         $activities = Activity::whereNull('user_id')
             ->with('goal')

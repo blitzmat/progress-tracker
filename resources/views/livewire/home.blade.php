@@ -14,12 +14,53 @@
                 </div>
             @endif
 
-            @if (!$timerActive)
+            @if ($timerReady)
+                {{-- Ready to start --}}
+                <div
+                    class="mx-auto max-w-xl bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-700 p-6 text-center">
+                    <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">Practice Timer</h2>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Ready to practise:</p>
+                    <p class="text-lg text-blue-600 dark:text-blue-400 font-semibold mb-6">{{ $selectedActivityName }}</p>
+                    @if ($hasAlphaTab)
+                        <div class="mb-6 grid grid-cols-2 gap-3 text-left">
+                            <div>
+                                <label class="text-xs text-gray-500">Session length</label>
+                                <select wire:model.live="timerMode"
+                                    class="w-full border rounded px-2 py-1 dark:bg-gray-600 dark:text-white text-sm">
+                                    <option value="duration">Duration</option>
+                                    <option value="bars">Bars</option>
+                                </select>
+                            </div>
+                            @if ($timerMode === 'bars')
+                                <div>
+                                    <label class="text-xs text-gray-500">Bars</label>
+                                    <input wire:model.live="timerBars" type="number" min="1" max="500"
+                                        class="w-full border rounded px-2 py-1 dark:bg-gray-600 dark:text-white text-sm">
+                                </div>
+                            @else
+                                <div>
+                                    <label class="text-xs text-gray-500">Duration (min)</label>
+                                    <input wire:model.live="timerDuration" type="number" min="1" max="240"
+                                        class="w-full border rounded px-2 py-1 dark:bg-gray-600 dark:text-white text-sm">
+                                </div>
+                            @endif
+                        </div>
+                    @endif
+                    <button wire:click="startTimer"
+                        class="w-full px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 font-medium">
+                        Start Timer
+                    </button>
+                    <button wire:click="cancelSelection"
+                        class="w-full mt-3 px-6 py-2 text-gray-600 dark:text-gray-300 hover:underline">
+                        Back to activities
+                    </button>
+                </div>
+            @elseif (!$timerActive)
                 {{-- Activity cards --}}
                 <div class="mb-6">
                     <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Choose an Activity</h1>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Click any activity to start a 1-minute
-                        practice session.</p>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Choose an activity, then press Start Timer
+                        to begin a 1-minute practice session.</p>
                 </div>
 
                 @if ($activities->isEmpty())
@@ -33,10 +74,12 @@
                                 class="text-left p-5 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                                 <div class="flex items-start justify-between">
                                     <div class="flex-1 min-w-0">
-                                        <p class="text-xs font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide truncate">
+                                        <p
+                                            class="text-xs font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide truncate">
                                             {{ $activity->goal->name ?? '—' }}
                                         </p>
-                                        <h3 class="mt-1 text-base font-semibold text-gray-900 dark:text-gray-100 truncate">
+                                        <h3
+                                            class="mt-1 text-base font-semibold text-gray-900 dark:text-gray-100 truncate">
                                             {{ $activity->name }}
                                         </h3>
                                         @if ($activity->description)
@@ -53,13 +96,12 @@
                         @endforeach
                     </div>
                 @endif
-
             @else
                 {{-- Active timer --}}
                 <div wire:ignore>
                     <div x-data="timerComponentData($wire)" x-init="init()">
                         <div
-                            class="max-w-md mx-auto bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-700 p-6">
+                            class="mx-auto bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-700 p-6">
                             <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">Practice Timer</h2>
 
                             <div class="text-center">
@@ -67,7 +109,8 @@
                                     <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2"
                                         x-text="Math.floor(secondsRemaining / 60) + ':' + (secondsRemaining % 60).toString().padStart(2, '0')">
                                     </div>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">Time remaining</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400"
+                                        x-text="barsMode ? totalBars + ' bars' : 'Time remaining'">Time remaining</p>
                                 </div>
 
                                 <div class="mb-6 p-4 bg-white dark:bg-gray-700 rounded-lg">
@@ -80,10 +123,19 @@
 
                                 {{-- AlphaTab container --}}
                                 @if ($hasAlphaTab)
-                                    <div
-                                        class="mt-4 border-t pt-4 border-purple-200 dark:border-purple-700 text-left">
+                                    <div class="mt-4 border-t pt-4 border-purple-200 dark:border-purple-700 text-left">
                                         <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                                             AlphaTab Exercise</h3>
+                                        {{-- Count-in / metronome --}}
+                                        <div class="flex items-center justify-between mb-2 text-sm">
+                                            <span x-show="countingIn" x-cloak class="font-semibold text-blue-600 dark:text-blue-400">Count-in…</span>
+                                            <span x-show="!countingIn"></span>
+                                            <button type="button" @click="toggleMetronome()"
+                                                class="px-3 py-1 rounded-md border text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600"
+                                                :class="metronomeOn ? 'bg-blue-100 dark:bg-blue-900/40' : ''">
+                                                Metronome: <span x-text="metronomeOn ? 'On' : 'Off'"></span>
+                                            </button>
+                                        </div>
                                         <div class="at-wrap">
                                             <div class="at-viewport">
                                                 <div wire:ignore id="alphaTab-container"
@@ -124,15 +176,6 @@
                             </div>
                         </div>
 
-                        {{-- Countdown overlay --}}
-                        <div x-show="showCountdown" x-cloak x-transition.opacity
-                            class="fixed inset-0 z-50 flex items-center justify-center bg-black/70">
-                            <div class="text-center select-none">
-                                <div x-text="countdownNumber > 0 ? countdownNumber : 'GO!'"
-                                    class="text-8xl md:text-9xl font-bold text-white drop-shadow-lg"></div>
-                                <p class="mt-4 text-white text-lg tracking-widest uppercase">Get Ready</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
             @endif

@@ -16,16 +16,24 @@ export default defineConfig({
                 {
                     src: 'node_modules/@coderline/alphatab/dist/soundfont/sonivox.sf2',
                     dest: 'soundfont',
+                    rename: { stripBase: true },
                 },
                 {
                     // Worker and worklet must sit alongside the bundled alphatab chunk
                     // so that new URL('./alphaTab.worker.mjs', import.meta.url) resolves correctly
                     src: 'node_modules/@coderline/alphatab/dist/alphaTab.worker.mjs',
                     dest: 'assets',
+                    rename: { stripBase: true },
+                },
+                {
+                    src: 'node_modules/@coderline/alphatab/dist/alphaTab.core.mjs',
+                    dest: 'assets',
+                    rename: { stripBase: true },
                 },
                 {
                     src: 'node_modules/@coderline/alphatab/dist/alphaTab.worklet.mjs',
                     dest: 'assets',
+                    rename: { stripBase: true },
                 },
             ],
         }),

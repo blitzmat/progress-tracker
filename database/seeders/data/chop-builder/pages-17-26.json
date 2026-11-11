@@ -1,0 +1,119 @@
+{
+  "pages": "17-26",
+  "rounds": [
+    {
+      "round": 3,
+      "title": "Combination Triplets and 16th Notes",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 7,
+          "label": "",
+          "chord": "Bm7",
+          "time_signature": "4/4",
+          "tex": ":8 5.6 {tu 3} 7.6 {tu 3} 9.6 {tu 3} :16 7.5 9.5 7.4 9.4 :8 11.4 {tu 3} 9.3 {tu 3} 11.3 {tu 3} :16 10.2 12.2 9.1 10.2 | :8 12.2 {tu 3} 9.2 {tu 3} 11.3 {tu 3} :16 9.3 11.4 9.4 9.3 :8 11.4 {tu 3} 9.4 {tu 3} 11.5 {tu 3} :16 9.5 7.5 9.6 7.6 |",
+          "confidence": "medium",
+          "notes": "Chords Bm7 then F#m7 (bar 2). Beat pattern: triplet, 4x16th, triplet, 4x16th. String assignment of some notes (esp. bar 2 first note 12.2) inferred from tab row positions and pitch continuity."
+        },
+        {
+          "number": 8,
+          "label": "",
+          "chord": "Bm7",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 7.6 9.6 7.5 :8 9.5 {tu 3} 7.4 {tu 3} 9.4 {tu 3} :16 11.4 9.3 11.3 10.2 :8 12.2 {tu 3} 9.1 {tu 3} 10.2 {tu 3} | :16 12.2 9.2 11.3 9.3 :8 11.4 {tu 3} 9.4 {tu 3} 9.3 {tu 3} :16 11.4 9.4 11.5 9.5 :8 7.5 {tu 3} 9.6 {tu 3} 7.6 {tu 3} |",
+          "confidence": "medium",
+          "notes": "Chords Bm7 then F#m7 (bar 2). Beat pattern: 4x16th, triplet, 4x16th, triplet. String assignment inferred from tab row positions and pitch continuity."
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "title": "Scale Workout (Major Scale Modes)",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 1,
+          "label": "Mode 1: G Ionian (G Major)",
+          "chord": "G",
+          "time_signature": "4/4",
+          "tex": ":16 3.6 5.6 7.6 3.5 5.5 7.5 4.4 5.4 7.4 4.3 5.3 7.3 5.2 7.2 8.2 5.1 | 7.1 5.1 8.2 7.2 5.2 7.3 5.3 4.3 7.4 5.4 4.4 7.5 5.5 3.5 7.6 5.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; two lines of 16 sixteenth notes each treated as two 4/4 bars. Repeat sign at end."
+        },
+        {
+          "number": 2,
+          "label": "Mode 2: G Dorian (F Major)",
+          "chord": "Gm7",
+          "time_signature": "4/4",
+          "tex": ":16 3.6 5.6 6.6 3.5 5.5 7.5 3.4 5.4 7.4 3.3 5.3 7.3 5.2 6.2 8.2 5.1 | 6.1 5.1 8.2 6.2 5.2 7.3 5.3 3.3 7.4 5.4 3.4 7.5 5.5 3.5 6.6 5.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; two lines of 16 sixteenths treated as two 4/4 bars."
+        },
+        {
+          "number": 3,
+          "label": "Mode 3: G Phrygian (Eb Major)",
+          "chord": "Gm7(#5)",
+          "time_signature": "4/4",
+          "tex": ":16 3.6 4.6 6.6 3.5 5.5 6.5 3.4 5.4 6.4 3.3 5.3 7.3 4.2 6.2 8.2 4.1 | 6.1 4.1 8.2 6.2 4.2 7.3 5.3 3.3 6.4 5.4 3.4 6.5 5.5 3.5 6.6 4.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; two lines of 16 sixteenths treated as two 4/4 bars."
+        },
+        {
+          "number": 4,
+          "label": "Mode 4: G Lydian (D Major)",
+          "chord": "Gmaj7(b5)",
+          "time_signature": "4/4",
+          "tex": ":16 3.6 5.6 7.6 4.5 5.5 7.5 4.4 5.4 7.4 4.3 6.3 7.3 5.2 7.2 8.2 5.1 | 7.1 5.1 8.2 7.2 5.2 7.3 6.3 4.3 7.4 5.4 4.4 7.5 5.5 4.5 7.6 5.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; two lines of 16 sixteenths treated as two 4/4 bars. Chord printed as Gmaj7(b5)."
+        },
+        {
+          "number": 5,
+          "label": "Mode 5: G Mixolydian (C Major)",
+          "chord": "G7",
+          "time_signature": "4/4",
+          "tex": ":16 3.6 5.6 7.6 3.5 5.5 7.5 3.4 5.4 7.4 4.3 5.3 7.3 5.2 6.2 8.2 5.1 | 7.1 5.1 8.2 6.2 5.2 7.3 5.3 4.3 7.4 5.4 3.4 7.5 5.5 3.5 7.6 5.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; two lines of 16 sixteenths treated as two 4/4 bars."
+        },
+        {
+          "number": 6,
+          "label": "Mode 6: G Aeolian (Bb Major)",
+          "chord": "Gm7",
+          "time_signature": "4/4",
+          "tex": ":16 3.6 5.6 6.6 3.5 5.5 6.5 3.4 5.4 7.4 3.3 5.3 7.3 4.2 6.2 8.2 5.1 | 6.1 5.1 8.2 6.2 4.2 7.3 5.3 3.3 7.4 5.4 3.4 6.5 5.5 3.5 6.6 5.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; two lines of 16 sixteenths treated as two 4/4 bars."
+        },
+        {
+          "number": 7,
+          "label": "Mode 7: G Locrian (Ab Major)",
+          "chord": "Gm7b5",
+          "time_signature": "4/4",
+          "tex": ":16 3.6 4.6 6.6 3.5 4.5 6.5 3.4 5.4 6.4 3.3 5.3 6.3 4.2 6.2 8.2 4.1 | 6.1 4.1 8.2 6.2 4.2 6.3 5.3 3.3 6.4 5.4 3.4 6.5 4.5 3.5 6.6 4.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; two lines of 16 sixteenths treated as two 4/4 bars."
+        },
+        {
+          "number": 8,
+          "label": "Melodic Minor Modes - Mode 1: G Melodic Minor",
+          "chord": "Gm",
+          "time_signature": "4/4",
+          "tex": ":16 3.6 5.6 6.6 3.5 5.5 7.5 4.4 5.4 7.4 3.3 5.3 7.3 5.2 7.2 8.2 5.1 | 6.1 5.1 8.2 7.2 5.2 7.3 5.3 3.3 7.4 5.4 4.4 7.5 5.5 3.5 6.6 5.6 |",
+          "confidence": "high",
+          "notes": "Page 25 header 'Melodic Minor Modes' (no Round header on page); belongs to Round 4. No time signature printed; two 16-note lines treated as two 4/4 bars."
+        },
+        {
+          "number": 9,
+          "label": "Melodic Minor Modes - Mode 2: G Dorian b2 (F Melodic Minor)",
+          "chord": "Gm7",
+          "time_signature": "4/4",
+          "tex": ":16 3.6 4.6 6.6 3.5 5.5 7.5 3.4 5.4 6.4 3.3 5.3 7.3 5.2 6.2 8.2 4.1 | 6.1 4.1 8.2 6.2 5.2 7.3 5.3 3.3 6.4 5.4 3.4 7.5 5.5 3.5 6.6 4.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; two 16-note lines treated as two 4/4 bars."
+        }
+      ]
+    }
+  ],
+  "skipped": []
+}

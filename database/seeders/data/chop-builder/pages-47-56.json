@@ -1,0 +1,101 @@
+{
+  "pages": "47-56",
+  "rounds": [
+    {
+      "round": 6,
+      "title": "Chromatic Exercises",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 3,
+          "label": "3 Strings",
+          "chord": "",
+          "time_signature": "3/4",
+          "tex": ":16 7.6 8.6 9.6 10.6 6.5 7.5 8.5 9.5 5.4 6.4 7.4 8.4 | 9.4 8.4 7.4 6.4 5.4 9.5 8.5 7.5 6.5 10.6 9.6 8.6 |",
+          "confidence": "medium",
+          "notes": "No time signature or barline printed; each system is 3 beats of sixteenths, written as two 3/4 bars. Repeat sign at end ignored."
+        },
+        {
+          "number": 4,
+          "label": "4 Strings",
+          "chord": "",
+          "time_signature": "4/4",
+          "tex": ":16 7.6 8.6 9.6 10.6 6.5 7.5 8.5 9.5 5.4 6.4 7.4 8.4 4.3 5.3 6.3 7.3 | 8.3 7.3 6.3 5.3 4.3 8.4 7.4 6.4 5.4 9.5 8.5 7.5 6.5 10.6 9.6 8.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; each system is 4 beats of sixteenths, written as two 4/4 bars."
+        },
+        {
+          "number": 5,
+          "label": "5 Strings",
+          "chord": "",
+          "time_signature": "5/4",
+          "tex": ":16 7.6 8.6 9.6 10.6 6.5 7.5 8.5 9.5 5.4 6.4 7.4 8.4 4.3 5.3 6.3 7.3 4.2 5.2 6.2 7.2 | 8.2 7.2 6.2 5.2 4.2 7.3 6.3 5.3 4.3 8.4 7.4 6.4 5.4 9.5 8.5 7.5 6.5 10.6 9.6 8.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; each system is 5 beats of sixteenths, written as two 5/4 bars."
+        },
+        {
+          "number": 6,
+          "label": "6 Strings",
+          "chord": "",
+          "time_signature": "6/4",
+          "tex": ":16 7.6 8.6 9.6 10.6 6.5 7.5 8.5 9.5 5.4 6.4 7.4 8.4 4.3 5.3 6.3 7.3 4.2 5.2 6.2 7.2 3.1 4.1 5.1 6.1 | 7.1 6.1 5.1 4.1 3.1 7.2 6.2 5.2 4.2 7.3 6.3 5.3 4.3 8.4 7.4 6.4 5.4 9.5 8.5 7.5 6.5 10.6 9.6 8.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; each system is 6 beats of sixteenths, written as two 6/4 bars."
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "title": "String Skipping",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 1,
+          "label": "A minor and E minor Pentatonics",
+          "chord": "Dm7",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 8.6 5.4 7.4 5.5 7.5 5.3 7.3 5.4 7.4 5.2 8.2 5.3 7.3 5.1 8.1 | 10.1 7.1 9.3 7.3 10.2 8.2 9.4 7.4 9.3 7.3 10.5 7.5 9.4 7.4 10.6 7.6 |",
+          "confidence": "medium",
+          "notes": "Second bar chord is Am7. String assignment of the descending bar inferred from pitch pattern and tab rows."
+        },
+        {
+          "number": 2,
+          "label": "Arpeggios in Key of E major",
+          "chord": "Emaj7",
+          "time_signature": "4/4",
+          "tex": ":8 0.6 {tu 3} 4.6 {tu 3} 1.4 {tu 3} 2.4 {tu 3} 0.2 {tu 3} 4.2 {tu 3} 5.2 {tu 3} 2.2 {tu 3} 4.4 {tu 3} 2.4 {tu 3} 5.6 {tu 3} 2.6 {tu 3} | 4.6 {tu 3} 7.6 {tu 3} 4.4 {tu 3} 6.4 {tu 3} 4.2 {tu 3} 7.2 {tu 3} 9.2 {tu 3} 5.2 {tu 3} 7.4 {tu 3} 6.4 {tu 3} 9.6 {tu 3} 5.6 {tu 3} | 7.6 {tu 3} 11.6 {tu 3} 7.4 {tu 3} 9.4 {tu 3} 7.2 {tu 3} 10.2 {tu 3} 12.2 {tu 3} 9.2 {tu 3} 11.4 {tu 3} 9.4 {tu 3} 12.6 {tu 3} 9.6 {tu 3} | 11.6 {tu 3} 14.6 {tu 3} 11.4 {tu 3} 13.4 {tu 3} 10.2 {tu 3} 14.2 {tu 3} 16.2 {tu 3} 12.2 {tu 3} 14.4 {tu 3} 13.4 {tu 3} 16.6 {tu 3} 12.6 {tu 3} | 11.6 {tu 3} 14.6 {tu 3} 11.4 {tu 3} 13.4 {tu 3} 10.2 {tu 3} 14.2 {tu 3} 12.2 {tu 3} 9.2 {tu 3} 11.4 {tu 3} 9.4 {tu 3} 12.6 {tu 3} 9.6 {tu 3} | 7.6 {tu 3} 11.6 {tu 3} 7.4 {tu 3} 9.4 {tu 3} 7.2 {tu 3} 10.2 {tu 3} 9.2 {tu 3} 5.2 {tu 3} 7.4 {tu 3} 6.4 {tu 3} 9.6 {tu 3} 5.6 {tu 3} | 4.6 {tu 3} 7.6 {tu 3} 4.4 {tu 3} 6.4 {tu 3} 4.2 {tu 3} 7.2 {tu 3} 5.2 {tu 3} 2.2 {tu 3} 4.4 {tu 3} 2.4 {tu 3} 5.6 {tu 3} 2.6 {tu 3} | 0.6 {tu 3} 4.6 {tu 3} 1.4 {tu 3} 2.4 {tu 3} 0.2 {tu 3} 4.2 {tu 3} 0.2 {tu 3} 2.4 {tu 3} 1.4 {tu 3} 4.6 {tu 3} 0.5 {tu 3} 2.5 {tu 3} |",
+          "confidence": "medium",
+          "notes": "8 bars over pages 52-53 (two chords per bar: Emaj7 F#m7 | G#m7#5 Amaj7 | B7sus C#m7#5 | B/D# Emaj7 | B/D# C#m7#5 | B7sus Amaj7 | G#m7#5 F#m7 | Emaj7 B7sus). Strings inferred from the arpeggio pattern (6/4/2 ascending, 2/4/6 descending). Bar 4/5 middle pair (11 13 on D string) does not fit a clean B chord but is as printed; verify. Bar 8 ends with three-note resolution 4.6 0.5 2.5."
+        },
+        {
+          "number": 3,
+          "label": "Arpeggios in Key of A major",
+          "chord": "Amaj7",
+          "time_signature": "4/4",
+          "tex": ":8 0.5 {tu 3} 4.5 {tu 3} 1.3 {tu 3} 2.3 {tu 3} 0.1 {tu 3} 4.1 {tu 3} 5.1 {tu 3} 2.1 {tu 3} 4.3 {tu 3} 2.3 {tu 3} 5.5 {tu 3} 2.5 {tu 3} | 4.5 {tu 3} 7.5 {tu 3} 4.3 {tu 3} 6.3 {tu 3} 4.1 {tu 3} 7.1 {tu 3} 9.1 {tu 3} 5.1 {tu 3} 7.3 {tu 3} 6.3 {tu 3} 9.5 {tu 3} 5.5 {tu 3} | 7.5 {tu 3} 11.5 {tu 3} 7.3 {tu 3} 9.3 {tu 3} 7.1 {tu 3} 10.1 {tu 3} 12.1 {tu 3} 9.1 {tu 3} 11.3 {tu 3} 9.3 {tu 3} 12.5 {tu 3} 9.5 {tu 3} | 11.5 {tu 3} 14.5 {tu 3} 11.3 {tu 3} 13.3 {tu 3} 10.1 {tu 3} 14.1 {tu 3} 16.1 {tu 3} 12.1 {tu 3} 14.3 {tu 3} 13.3 {tu 3} 16.5 {tu 3} 12.5 {tu 3} | 11.5 {tu 3} 14.5 {tu 3} 11.3 {tu 3} 13.3 {tu 3} 10.1 {tu 3} 14.1 {tu 3} 12.1 {tu 3} 9.1 {tu 3} 11.3 {tu 3} 9.3 {tu 3} 12.5 {tu 3} 9.5 {tu 3} | 7.5 {tu 3} 11.5 {tu 3} 7.3 {tu 3} 9.3 {tu 3} 7.1 {tu 3} 10.1 {tu 3} 9.1 {tu 3} 5.1 {tu 3} 7.3 {tu 3} 6.3 {tu 3} 9.5 {tu 3} 5.5 {tu 3} | 4.5 {tu 3} 7.5 {tu 3} 4.3 {tu 3} 6.3 {tu 3} 4.1 {tu 3} 7.1 {tu 3} 5.1 {tu 3} 2.1 {tu 3} 4.3 {tu 3} 2.3 {tu 3} 5.5 {tu 3} 2.5 {tu 3} | 0.5 {tu 3} 4.5 {tu 3} 1.3 {tu 3} 2.3 {tu 3} 0.1 {tu 3} 4.1 {tu 3} 0.1 {tu 3} 2.3 {tu 3} 1.3 {tu 3} 4.5 {tu 3} 0.4 {tu 3} 2.4 {tu 3} |",
+          "confidence": "medium",
+          "notes": "8 bars over pages 54-55 (Amaj7 Bm7 | C#m7#5 Dmaj7 | E7sus F#m7#5 | E/G# Amaj7 | E/G# F#m7#5 | E7sus Dmaj7 | C#m7#5 Bm7 | Amaj7 E7sus). Same tab numbers as Example 2 on strings 5/3/1 (asc) and 1/3/5 (desc). Bar 4/5 middle pair (11 13) as printed; verify. Bar 8 ends with 4.5 0.4 2.4."
+        },
+        {
+          "number": 4,
+          "label": "A minor and E minor Pentatonics",
+          "chord": "Dm7",
+          "time_signature": "4/4",
+          "tex": ":8 5.6 {tu 3} 8.6 {tu 3} 5.4 {tu 3} 7.4 {tu 3} 5.2 {tu 3} 8.2 {tu 3} 10.1 {tu 3} 7.1 {tu 3} 9.3 {tu 3} 7.3 {tu 3} 10.5 {tu 3} 7.5 {tu 3} | 5.6 {tu 3} 8.6 {tu 3} 5.4 {tu 3} 7.4 {tu 3} 5.2 {tu 3} 8.2 {tu 3} 10.1 {tu 3} 7.1 {tu 3} 9.3 {tu 3} 7.3 {tu 3} 10.5 {tu 3} 7.5 {tu 3} |",
+          "confidence": "medium",
+          "notes": "Two identical bars (Dm7 | Am7 per bar), eighth-note triplets. Strings inferred from pitch pattern: 6/4/2 ascending, 1/3/5 descending."
+        },
+        {
+          "number": 5,
+          "label": "Root, 5th and 10th String Skips",
+          "chord": "A",
+          "time_signature": "4/4",
+          "tex": ":8 5.6 {tu 3} 7.5 {tu 3} 6.3 {tu 3} 5.5 {tu 3} 7.4 {tu 3} 7.2 {tu 3} 7.6 {tu 3} 9.5 {tu 3} 7.3 {tu 3} 7.5 {tu 3} 9.4 {tu 3} 9.1 {tu 3} | 5.6 {tu 3} 7.5 {tu 3} 6.3 {tu 3} 5.5 {tu 3} 7.4 {tu 3} 7.2 {tu 3} 7.6 {tu 3} 9.5 {tu 3} 7.3 {tu 3} 7.5 {tu 3} 9.4 {tu 3} 9.1 {tu 3} | :8 7.4 {tu 3} 9.3 {tu 3} 9.1 {tu 3} 9.4 {tu 3} 11.3 {tu 3} 10.1 {tu 3} 6.4 {tu 3} 7.3 {tu 3} 7.1 {tu 3} 7.4 {tu 3} 9.3 {tu 3} 9.1 {tu 3} | 4.4 {tu 3} 6.3 {tu 3} 5.1 {tu 3} 6.4 {tu 3} 7.3 {tu 3} 7.1 {tu 3} 7.6 {tu 3} 9.5 {tu 3} 7.3 {tu 3} :4 (7.5 9.4 9.3 9.2) |",
+          "confidence": "medium",
+          "notes": "Chords A D Bm E, one triplet per beat; two identical bars; key signature A major (3 sharps). Strings verified as root/5th/10th of each chord. Merged with continuation page."
+        }
+      ]
+    }
+  ],
+  "skipped": []
+}

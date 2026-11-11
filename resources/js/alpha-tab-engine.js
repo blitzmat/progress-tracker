@@ -6,14 +6,97 @@ const engine = {
     api: null,
     _playRequested: false,   // prevents duplicate play calls
     _playerReady: false,     // true once playerReady has fired
+    onFinished: null,        // called when playback reaches the end of the score
+    onBarChanged: null,      // called with the (zero-based) bar index being played; negative while counting in
+    onFirstBeat: null,       // called once the count-in is over and the real score starts
+    metronomeOn: true,
+    _started: false,
+    countInBars: 1,          // silent rest bars prepended to the score; AlphaTab adds its own bar of clicks on top
+
+    // One rest bar per count-in bar
+    countInTex(timeSignature) {
+        const [num, den] = (timeSignature || '4/4').split('/').map(Number);
+        const bar = `:${den} ` + Array(num).fill('r').join(' ');
+        return Array(this.countInBars).fill(`${bar} |`).join(' ');
+    },
+
+    secondsPerBar(settings) {
+        const [num, den] = (settings.timeSignature || '4/4').split('/').map(Number);
+        return (num * (4 / den) * 60) / settings.tempo;
+    },
+
+    // Builds the tex body: exactly `bars` bars, or enough repeats to cover `durationSeconds` (+1 repeat margin)
+    buildBody(settings) {
+        const base = settings.tex.trim().replace(/\|\s*$/, '').trim();
+        const unit = base.split('|').map(b => b.trim()).filter(b => b !== '');
+        if (unit.length === 0) return settings.tex;
+
+        if (settings.bars) {
+            const out = [];
+            for (let i = 0; i < settings.bars; i++) out.push(unit[i % unit.length]);
+            return out.join(' | ') + ' |';
+        }
+
+        if (!settings.durationSeconds) return settings.tex;
+
+        const repeats = Math.ceil(settings.durationSeconds / (unit.length * this.secondsPerBar(settings))) + 1;
+        return Array(repeats).fill(unit.join(' | ')).join(' | ') + ' |';
+    },
+
+    // Builds one continuous score from consecutive segments: { tex|null, bars, tempo, timeSignature }.
+    // Each segment sets its own tempo/time signature on its first bar; segments without notation become rests.
+    buildSequenceTex(segments) {
+        const bars = segments.map((segment, index) => {
+            // the first segment's tempo lives in the score header, later ones are set on their first bar
+            const timeSignature = segment.time_signature || segment.timeSignature || '4/4';
+            const [num, den] = timeSignature.split('/').map(Number);
+            const meta = `${index === 0 ? '' : `\\tempo ${segment.tempo} `}\\ts ${num} ${den}`;
+            const tex = (segment.tex || '').trim();
+
+            if (tex === '') {
+                const rest = `:${den} ` + Array(num).fill('r').join(' ');
+                return Array.from({ length: segment.bars }, (_, i) => (i === 0 ? `${meta} ${rest}` : rest)).join(' | ');
+            }
+
+            const unit = this.buildBody({ tex, bars: segment.bars, tempo: segment.tempo, timeSignature })
+                .replace(/\|\s*$/, '')
+                .split('|')
+                .map(b => b.trim());
+            // bars inherit their note value from earlier bars, so restate it for the segment's first bar
+            const firstDuration = tex.match(/:\d+/)?.[0];
+            // bars also inherit the count-in's note value, so fall back to the alphaTex default (quarter)
+            const first = unit[0].startsWith(':') ? unit[0] : `${firstDuration ?? ':4'} ${unit[0]}`;
+            unit[0] = `${meta} ${first}`;
+
+            return unit.join(' | ');
+        });
+
+        const first = segments[0].time_signature || segments[0].timeSignature || '4/4';
+
+        return `\\tempo ${segments[0].tempo} \\track "Guitar" \\staff \\ts ${first.replace('/', ' ')} ${this.countInTex(first)} ${bars.join(' | ')} |`;
+    },
 
     async render(container, settings) {
         console.log('RENDER CALLED');
 
-        const tex = `\\tempo ${settings.tempo} \\track "Guitar" \\staff \\ts ${settings.timeSignature.replace('/', ' ')} ${settings.tex}`;
+        const body = this.buildBody(settings);
+        const timeSignature = settings.timeSignature || '4/4';
+        const tex = `\\tempo ${settings.tempo} \\track "Guitar" \\staff \\ts ${timeSignature.replace('/', ' ')} ${this.countInTex(timeSignature)} ${body.startsWith(':') ? '' : ':4 '}${body}`;
 
+        return this.mount(container, tex);
+    },
+
+    async renderSequence(container, segments) {
+        const tex = this.buildSequenceTex(segments);
+        console.log('ROUTINE TEX', tex);
+
+        return this.mount(container, tex);
+    },
+
+    async mount(container, tex) {
         // destroy old instance completely
         this.destroy();
+        this._started = false;
 
         const containerEl = document.querySelector(container);
         if (!containerEl) return;
@@ -38,7 +121,12 @@ const engine = {
         return new Promise((resolve, reject) => {
             // notation rendered
             this.api.renderFinished.on(() => {
-                console.log('RENDER FINISHED');
+                console.log('RENDER FINISHED', {
+                    width: containerEl.offsetWidth,
+                    height: containerEl.offsetHeight,
+                    children: containerEl.childElementCount,
+                    canvases: containerEl.querySelectorAll('canvas, svg').length,
+                });
             });
 
             // audio/player fully ready (soundfont decoded + score loaded)
@@ -46,6 +134,22 @@ const engine = {
                 console.log('PLAYER READY');
                 this._playerReady = true;
                 resolve();
+            });
+
+            this.api.playerFinished.on(() => {
+                if (this.onFinished) this.onFinished();
+            });
+
+            this.api.playedBeatChanged.on((beat) => {
+                const bar = beat.voice.bar.index - this.countInBars;
+
+                if (bar >= 0 && !this._started) {
+                    this._started = true;
+                    this.api.metronomeVolume = this.metronomeOn ? 1 : 0;
+                    if (this.onFirstBeat) this.onFirstBeat();
+                }
+
+                if (this.onBarChanged) this.onBarChanged(bar);
             });
 
             this.api.soundFontLoad.on((args) => {
@@ -74,6 +178,9 @@ const engine = {
         this._playRequested = true;
 
         this.api.masterVolume = volume ?? 0.8;
+        // count-in bars always click; the metronome setting applies once the real score starts
+        this.api.countInVolume = 1;
+        this.api.metronomeVolume = 1;
 
         // If the player is already fully ready, start immediately
         if (this._playerReady) {
@@ -88,6 +195,11 @@ const engine = {
             }
         };
         this.api.playerReady.on(listener);
+    },
+
+    setMetronome(on) {
+        this.metronomeOn = on;
+        if (this.api && this._started) this.api.metronomeVolume = on ? 1 : 0;
     },
 
     // Basic controls
@@ -108,6 +220,10 @@ const engine = {
         this.api = null;
         this._playRequested = false;
         this._playerReady = false;
+        this.onFinished = null;
+        this.onBarChanged = null;
+        this.onFirstBeat = null;
+        this._started = false;
     },
 };
 

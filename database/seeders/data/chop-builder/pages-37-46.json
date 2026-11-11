@@ -1,0 +1,133 @@
+{
+  "pages": "37-46",
+  "rounds": [
+    {
+      "round": 4,
+      "title": "Harmonic Minor Modes",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 20,
+          "label": "Mode 6: A Lydian #2 (C# Harmonic Minor)",
+          "chord": "Amaj7",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 8.6 9.6 6.5 7.5 9.5 6.4 7.4 10.4 6.3 8.3 9.3 7.2 9.2 10.2 8.1 | 9.1 8.1 10.2 9.2 7.2 9.3 8.3 6.3 10.4 7.4 6.4 9.5 7.5 6.5 9.6 8.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed on these pages; 4/4 assumed (two lines of 16 sixteenths, no inner barline drawn). Repeat sign ignored."
+        },
+        {
+          "number": 21,
+          "label": "Mode 7: Super Locrian b7 (Bb Harmonic Minor)",
+          "chord": "A°7",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 6.6 8.6 4.5 6.5 8.5 4.4 7.4 8.4 5.3 6.3 8.3 6.2 7.2 10.2 6.1 | 8.1 6.1 10.2 7.2 6.2 8.3 6.3 5.3 8.4 7.4 4.4 8.5 6.5 4.5 8.6 6.6 |",
+          "confidence": "high",
+          "notes": "4/4 assumed; chord symbol is A half/fully diminished 7 (printed A with circle-7)."
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "title": "Diminished and Whole-Tone Scales",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 22,
+          "label": "Scale 1: A Diminished",
+          "chord": "A°7",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 7.6 8.6 5.5 6.5 8.5 4.4 6.4 7.4 4.3 5.3 7.3 4.2 6.2 7.2 4.1 | 5.1 4.1 7.2 6.2 4.2 7.3 5.3 4.3 7.4 6.4 4.4 8.5 6.5 5.5 8.6 7.6 |",
+          "confidence": "high",
+          "notes": "4/4 assumed; header page has no round number printed but belongs to Round 4."
+        },
+        {
+          "number": 23,
+          "label": "Scale 2: A Half-Whole Diminished (Bb Diminished)",
+          "chord": "A7b9",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 6.6 8.6 4.5 6.5 7.5 4.4 5.4 7.4 3.3 5.3 6.3 4.2 5.2 7.2 3.1 | 5.1 3.1 7.2 5.2 4.2 6.3 5.3 3.3 7.4 5.4 4.4 7.5 6.5 4.5 8.6 6.6 |",
+          "confidence": "high",
+          "notes": "4/4 assumed."
+        },
+        {
+          "number": 24,
+          "label": "Scale 3: A Whole-Tone",
+          "chord": "A9#5",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 7.6 9.6 6.5 8.5 10.5 7.4 9.4 11.4 8.3 10.3 12.3 10.2 12.2 14.2 11.1 | 13.1 11.1 14.2 12.2 10.2 12.3 10.3 8.3 11.4 9.4 7.4 10.5 8.5 6.5 9.6 7.6 |",
+          "confidence": "high",
+          "notes": "4/4 assumed."
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "title": "Interval Scales and Patterns",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 1,
+          "label": "A Dorian in 3rd's",
+          "chord": "Am7",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 3.5 7.6 5.5 3.5 7.5 5.5 4.4 7.5 5.4 4.4 7.4 5.4 4.3 7.4 5.3 | 4.3 7.3 5.3 5.2 7.3 7.2 5.2 8.2 7.2 5.1 8.2 7.1 5.1 8.1 7.1 10.1 | 8.1 5.1 7.1 8.2 5.1 7.2 8.2 5.2 7.2 7.3 5.2 5.3 7.3 4.3 5.3 7.4 | 4.3 5.4 7.4 4.4 5.4 7.5 4.4 5.5 7.5 3.5 5.5 7.6 3.5 5.6 7.6 3.6 |",
+          "confidence": "medium",
+          "notes": "Low-res tab; frets derived from scale logic (3rds pattern A C B D C E ...) cross-checked with legible tab numbers. Fret positions could differ for some notes."
+        },
+        {
+          "number": 2,
+          "label": "A Dorian in 4th's",
+          "chord": "Am7",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 5.5 7.6 7.5 3.5 4.4 5.5 5.4 7.5 7.4 4.4 4.3 5.4 5.3 7.4 7.3 | 4.3 5.2 5.3 7.2 7.3 8.2 5.2 5.1 7.2 7.1 8.2 8.1 5.1 10.1 7.1 12.1 | 10.1 10.2 8.1 8.2 7.1 7.2 5.1 5.2 8.2 7.3 7.2 5.3 5.2 4.3 7.3 7.4 | 5.3 5.4 4.3 4.4 7.4 7.5 5.4 5.5 4.4 3.5 7.5 7.6 5.5 5.6 3.5 3.6 |",
+          "confidence": "medium",
+          "notes": "Frets derived from the 4ths pattern and cross-checked with legible tab numbers; C-F# used (diatonic) where the staff shows a sharp."
+        },
+        {
+          "number": 3,
+          "label": "Cm7 arpeggio in 5th's",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 8.6 10.5 11.6 13.5 10.5 12.4 8.4 10.3 10.4 12.3 13.4 15.3 12.3 15.2 11.2 13.1 | 13.2 15.1 11.2 13.1 12.3 15.2 13.4 15.3 10.4 12.3 8.4 10.3 10.5 12.4 11.6 13.5 |",
+          "confidence": "high",
+          "notes": "No barlines drawn within the lines; each line is 16 sixteenths, so two 4/4 bars."
+        },
+        {
+          "number": 4,
+          "label": "C Mixolydian in 6th's",
+          "chord": "C7",
+          "time_signature": "4/4",
+          "tex": ":16 8.6 7.4 10.6 8.4 7.5 10.4 8.5 7.3 10.5 9.3 7.4 10.3 8.4 8.2 10.4 10.2 | 7.3 11.2 9.3 8.1 10.3 10.1 8.2 12.1 13.1 10.2 12.1 8.2 10.1 10.3 8.1 9.3 | 11.2 7.3 10.2 10.4 8.2 8.4 10.3 7.4 9.3 10.5 7.3 8.5 10.4 7.5 8.4 10.6 | 7.4 8.6 10.5 6.6 7.4 8.6 8.4 10.6 10.4 7.5 8.4 10.6 7.4 8.6 10.5 6.6 |",
+          "confidence": "medium",
+          "notes": "Bars 1-3 well supported. Bar 4 (last bar, line 2 right) tab is hard to read; reconstructed from legible fret numbers and pitch logic (turnaround pairs A-C, G-Bb, ...); low confidence for bar 4 only."
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "title": "Chromatic Exercises",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 1,
+          "label": "1 String",
+          "chord": "",
+          "time_signature": "4/4",
+          "tex": ":16 7.6 8.6 9.6 10.6 9.6 8.6 7.6 6.6 7.6 8.6 9.6 10.6 9.6 8.6 7.6 6.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; 4/4 assumed (16 sixteenths in one bar)."
+        },
+        {
+          "number": 2,
+          "label": "2 Strings",
+          "chord": "",
+          "time_signature": "4/4",
+          "tex": ":16 7.6 8.6 9.6 10.6 6.5 7.5 8.5 9.5 10.5 9.5 8.5 7.5 6.5 10.6 9.6 8.6 |",
+          "confidence": "high",
+          "notes": "No time signature printed; 4/4 assumed (16 sixteenths in one bar)."
+        }
+      ]
+    }
+  ],
+  "skipped": []
+}

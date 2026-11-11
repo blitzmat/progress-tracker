@@ -30,7 +30,23 @@ class User extends Authenticatable
         ];
     }
 
-    public function goals() { return $this->hasMany(Goal::class); }
-    public function activities() { return $this->hasMany(Activity::class); }
-    public function entries() { return $this->hasMany(Entry::class); }
+    public function goals()
+    {
+        return $this->hasMany(Goal::class);
+    }
+
+    public function activities()
+    {
+        return $this->hasMany(Activity::class);
+    }
+
+    public function entries()
+    {
+        return $this->hasMany(Entry::class);
+    }
+
+    public function routines()
+    {
+        return $this->hasMany(Routine::class);
+    }
 }

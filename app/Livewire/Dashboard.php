@@ -2,43 +2,63 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
+use App\Enums\WidgetType;
+use App\Livewire\Concerns\HasTimerMode;
 use App\Models\Activity;
-use App\Models\Entry;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
+use Livewire\Component;
 
 class Dashboard extends Component
 {
+    use HasTimerMode;
+
     public $editingEntryId = null;
+
     public $editingEntryActivityId;
+
     public $editingEntryDuration;
+
     public $editingEntryNotes;
+
     public $editingEntryDate;
+
     public $confirmingDeletionId = null;
+
     public ?string $selectedActivityDescription = null;
 
     // Timer
     public bool $timerActive = false;
+
     public $timerDuration = 1;
+
     public $timerRemaining = 0;
+
     public $selectedActivityForTimer = null;
+
     public $timerNotes = '';
 
     // AlphaTab widget settings
     public bool $hasAlphaTab = false;
+
     public string $alphaTabTex = '';
+
     public int $alphaTabTempo = 120;
+
     public float $alphaTabVolume = 0.5;
+
     public string $alphaTabTimeSignature = '4/4';
 
     public function mount() {}
 
     public function startTimer()
     {
+        $this->normalizeTimerMode();
+
         $this->validate([
             'selectedActivityForTimer' => 'required|exists:activities,id',
-            'timerDuration' => 'required|integer|min:1|max:240',
+            'timerDuration' => $this->timerMode === 'bars' ? 'nullable' : 'required|integer|min:1|max:240',
+            'timerBars' => 'required|integer|min:1|max:500',
             'timerNotes' => 'nullable|string|max:500',
         ]);
 
@@ -54,27 +74,29 @@ class Dashboard extends Component
 
     public function logEntryFromTimer()
     {
+        $this->normalizeTimerMode();
+
         $this->validate([
             'selectedActivityForTimer' => 'required|exists:activities,id',
-            'timerDuration' => 'required|integer|min:1',
+            'timerDuration' => $this->timerMode === 'bars' ? 'nullable' : 'required|integer|min:1',
         ]);
 
         $entry = Auth::user()->entries()->create([
             'activity_id' => $this->selectedActivityForTimer,
-            'duration'    => $this->timerDuration,
-            'notes'       => $this->timerNotes,
-            'date'        => now()->format('Y-m-d'),
+            'duration' => $this->sessionMinutes(),
+            'notes' => $this->timerNotes,
+            'date' => now()->format('Y-m-d'),
         ]);
 
         // Attach alphaTab widget if enabled
         if ($this->hasAlphaTab) {
             $entry->widgets()->create([
-                'type'     => \App\Enums\WidgetType::AlphaTab,
-                'label'    => 'AlphaTab Exercise',
+                'type' => WidgetType::AlphaTab,
+                'label' => 'AlphaTab Exercise',
                 'settings' => [
-                    'tex'           => $this->alphaTabTex,
-                    'tempo'         => $this->alphaTabTempo,
-                    'volume'        => $this->alphaTabVolume,
+                    'tex' => $this->alphaTabTex,
+                    'tempo' => $this->alphaTabTempo,
+                    'volume' => $this->alphaTabVolume,
                     'time_signature' => $this->alphaTabTimeSignature,
                 ],
                 'position' => 0,
@@ -86,6 +108,7 @@ class Dashboard extends Component
             'alphaTabTempo', 'alphaTabVolume', 'alphaTabTimeSignature',
         ]);
         $this->timerDuration = 1;
+        $this->timerMode = 'duration';
     }
 
     #[On('timer-completed')]
@@ -97,7 +120,7 @@ class Dashboard extends Component
             $this->dispatch('play-notification-sound');
             session()->flash('message', 'Timer completed! Entry logged successfully.');
         } catch (\Exception $e) {
-            session()->flash('error', 'Failed to log entry: ' . $e->getMessage());
+            session()->flash('error', 'Failed to log entry: '.$e->getMessage());
         }
     }
 
@@ -118,7 +141,7 @@ class Dashboard extends Component
             ->join('goals', 'activities.goal_id', '=', 'goals.id')
             ->where(function ($q) use ($user) {
                 $q->where('activities.user_id', $user->id)
-                  ->orWhereNull('activities.user_id');
+                    ->orWhereNull('activities.user_id');
             })
             ->orderBy('goals.name')
             ->orderBy('activities.name')
@@ -126,7 +149,7 @@ class Dashboard extends Component
 
         return view('livewire.dashboard', [
             'recentEntries' => $recentEntries,
-            'activities'    => $activities,
+            'activities' => $activities,
             'selectedActivityDescription' => $this->selectedActivityDescription,
         ])->layout('layouts.app');
     }
@@ -139,7 +162,7 @@ class Dashboard extends Component
             $activity = Activity::find($value);
             if ($activity) {
                 $alpha = $activity->getAlphaTabSetting('tex');
-                $this->hasAlphaTab = !empty($alpha);
+                $this->hasAlphaTab = ! empty($alpha);
                 if ($this->hasAlphaTab) {
                     $this->alphaTabTex = $alpha;
                     $this->alphaTabTempo = $activity->getAlphaTabSetting('default_tempo', 120);

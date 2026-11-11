@@ -1,0 +1,180 @@
+{
+  "pages": "07-16",
+  "rounds": [
+    {
+      "round": 1,
+      "title": "Warm Up Alternate Picking - Triplets",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 8,
+          "label": "",
+          "chord": "Am7",
+          "time_signature": "4/4",
+          "tex": ":8 3.5 {tu 3} 5.5 {tu 3} 7.5 {tu 3} 5.4 {tu 3} 6.4 {tu 3} 7.4 {tu 3} 4.3 {tu 3} 5.3 {tu 3} 7.3 {tu 3} 5.2 {tu 3} 6.2 {tu 3} 8.2 {tu 3} | 5.3 {tu 3} 9.3 {tu 3} 7.3 {tu 3} 5.4 {tu 3} 9.4 {tu 3} 7.4 {tu 3} 5.5 {tu 3} 8.5 {tu 3} 7.5 {tu 3} 3.6 {tu 3} 7.6 {tu 3} 5.6 {tu 3} |",
+          "confidence": "high",
+          "notes": "Repeat sign ignored."
+        },
+        {
+          "number": 9,
+          "label": "",
+          "chord": "Am7",
+          "time_signature": "4/4",
+          "tex": ":8 5.6 {tu 3} 8.6 {tu 3} 5.5 {tu 3} 7.5 {tu 3} 5.4 {tu 3} 7.4 {tu 3} 5.3 {tu 3} 7.3 {tu 3} 5.2 {tu 3} 8.2 {tu 3} 5.1 {tu 3} 8.1 {tu 3} | 5.2 {tu 3} 8.2 {tu 3} 5.3 {tu 3} 7.3 {tu 3} 5.4 {tu 3} 7.4 {tu 3} 5.3 {tu 3} 7.3 {tu 3} 5.4 {tu 3} 7.4 {tu 3} 5.5 {tu 3} 7.5 {tu 3} |",
+          "confidence": "high",
+          "notes": "Repeat sign ignored."
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "title": "Warm Up Alternate Picking - 16th Notes",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 1,
+          "label": "Key of Eb",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 | 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 8.3 |",
+          "confidence": "high",
+          "notes": "Pick-direction symbols (down/up) ignored."
+        },
+        {
+          "number": 2,
+          "label": "",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 5.3 5.3 5.3 5.3 4.2 4.2 4.2 4.2 7.3 7.3 7.3 7.3 6.2 6.2 6.2 6.2 | 8.3 8.3 8.3 8.3 8.2 8.2 8.2 8.2 6.2 6.2 6.2 6.2 7.3 7.3 7.3 7.3 |",
+          "confidence": "high",
+          "notes": ""
+        },
+        {
+          "number": 3,
+          "label": "",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 5.4 5.4 5.4 5.4 5.3 5.3 5.3 5.3 4.2 4.2 4.2 4.2 5.3 5.3 5.3 5.3 | 8.4 8.4 8.4 8.4 7.3 7.3 7.3 7.3 6.2 6.2 6.2 6.2 7.3 7.3 7.3 7.3 | 10.4 10.4 10.4 10.4 8.3 8.3 8.3 8.3 8.2 8.2 8.2 8.2 10.3 10.3 10.3 10.3 | 8.4 8.4 8.4 8.4 7.3 7.3 7.3 7.3 6.2 6.2 6.2 6.2 8.3 8.3 8.3 8.3 |",
+          "confidence": "medium",
+          "notes": "Two systems (2 bars each). String assignments inferred from tab row heights cross-checked with staff pitches."
+        },
+        {
+          "number": 4,
+          "label": "",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 13.4 13.4 13.4 13.4 12.3 12.3 12.3 12.3 11.2 11.2 11.2 11.2 11.1 11.1 11.1 11.1 | 10.1 10.1 10.1 10.1 11.2 11.2 11.2 11.2 10.3 10.3 10.3 10.3 12.4 12.4 12.4 12.4 | 10.4 10.4 10.4 10.4 8.3 8.3 8.3 8.3 8.2 8.2 8.2 8.2 8.1 8.1 8.1 8.1 | 6.1 6.1 6.1 6.1 6.2 6.2 6.2 6.2 7.3 7.3 7.3 7.3 8.4 8.4 8.4 8.4 |",
+          "confidence": "medium",
+          "notes": "Two systems (2 bars each). Strings inferred from tab row heights and staff pitches."
+        },
+        {
+          "number": 5,
+          "label": "",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 8.6 8.6 8.6 8.6 11.6 11.6 11.6 11.6 10.5 10.5 10.5 10.5 10.4 10.4 10.4 10.4 | 8.3 8.3 8.3 8.3 8.2 8.2 8.2 8.2 8.1 8.1 8.1 8.1 11.1 11.1 11.1 11.1 | 10.1 10.1 10.1 10.1 6.1 6.1 6.1 6.1 6.2 6.2 6.2 6.2 7.3 7.3 7.3 7.3 | 8.4 8.4 8.4 8.4 8.5 8.5 8.5 8.5 10.6 10.6 10.6 10.6 6.6 6.6 6.6 6.6 |",
+          "confidence": "medium",
+          "notes": "Two systems (2 bars each). Strings inferred from tab row heights and staff pitches."
+        },
+        {
+          "number": 6,
+          "label": "",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 8.4 10.4 8.3 10.3 10.4 13.4 10.3 12.3 8.3 10.3 8.2 11.2 10.3 12.3 11.2 13.2 |",
+          "confidence": "medium",
+          "notes": "One bar of 16 sixteenths (single barline before repeat)."
+        },
+        {
+          "number": 7,
+          "label": "",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 8.4 10.4 8.3 10.3 9.2 8.2 10.3 8.3 8.4 10.4 8.3 10.3 11.2 8.2 10.3 8.3 |",
+          "confidence": "medium",
+          "notes": "One bar of 16 sixteenths."
+        },
+        {
+          "number": 8,
+          "label": "",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 8.4 10.4 8.3 10.3 8.2 11.2 8.1 11.1 9.2 13.2 10.3 13.3 10.4 13.4 8.5 11.5 |",
+          "confidence": "medium",
+          "notes": "One bar of 16 sixteenths. Last two groups (strings 2-5) read from tab row heights; staff not fully legible."
+        },
+        {
+          "number": 9,
+          "label": "",
+          "chord": "Cm7",
+          "time_signature": "4/4",
+          "tex": ":16 8.6 11.6 8.5 10.5 8.4 10.4 8.3 10.3 8.2 11.2 8.1 11.1 11.2 8.2 10.3 8.3 | 13.2 11.2 12.3 10.3 12.4 10.4 12.3 10.3 12.4 10.4 13.5 10.5 12.4 10.4 13.5 10.5 |",
+          "confidence": "medium",
+          "notes": "Bar 2 strings inferred from tab row heights and Cm pentatonic pitches."
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "title": "Combination Triplets and 16th Notes",
+      "tempo": null,
+      "examples": [
+        {
+          "number": 1,
+          "label": "A minor and E minor Pentatonics (Key of C)",
+          "chord": "Am7",
+          "time_signature": "4/4",
+          "tex": ":8 5.6 {tu 3} 8.6 {tu 3} 5.5 {tu 3} 7.5 {tu 3} 5.4 {tu 3} 7.4 {tu 3} 5.3 {tu 3} 7.3 {tu 3} 5.2 {tu 3} 8.2 {tu 3} 5.1 {tu 3} 8.1 {tu 3} | :16 10.1 7.1 10.2 8.2 7.1 10.2 8.2 9.3 10.2 8.2 9.3 7.3 9.4 7.4 5.4 7.5 |",
+          "confidence": "medium",
+          "notes": "Bar 1 eighth-note triplets (12), bar 2 sixteenths. Bar 2 string assignments inferred from tab rows and pentatonic pitches."
+        },
+        {
+          "number": 2,
+          "label": "",
+          "chord": "Am7",
+          "time_signature": "4/4",
+          "tex": ":8 5.6 {tu 3} 8.6 {tu 3} 5.5 {tu 3} 7.5 {tu 3} 5.4 {tu 3} 7.4 {tu 3} :16 5.3 7.3 9.3 8.2 10.2 8.1 10.1 12.1 | :8 10.1 {tu 3} 12.2 {tu 3} 10.2 {tu 3} 8.2 {tu 3} 9.3 {tu 3} 7.3 {tu 3} :16 10.2 8.2 9.3 7.3 9.4 7.4 5.4 7.5 |",
+          "confidence": "medium",
+          "notes": "Two triplet groups followed by 8 sixteenths in each bar."
+        },
+        {
+          "number": 3,
+          "label": "",
+          "chord": "Am7",
+          "time_signature": "4/4",
+          "tex": ":8 5.6 {tu 3} 8.6 {tu 3} 5.5 {tu 3} :16 7.5 5.4 7.4 5.3 :8 7.3 {tu 3} 9.3 {tu 3} 8.2 {tu 3} :16 10.2 8.1 10.1 12.1 | :8 10.1 {tu 3} 12.2 {tu 3} 10.2 {tu 3} :16 8.2 9.3 7.3 9.4 :8 7.4 {tu 3} 5.4 {tu 3} 7.5 {tu 3} :16 5.5 7.5 5.4 7.4 |",
+          "confidence": "medium",
+          "notes": "Alternating beats of triplet eighths and sixteenths."
+        },
+        {
+          "number": 4,
+          "label": "",
+          "chord": "Am7",
+          "time_signature": "4/4",
+          "tex": ":16 5.6 8.6 5.5 7.5 :8 5.4 {tu 3} 7.4 {tu 3} 5.3 {tu 3} :16 7.3 9.3 8.2 10.2 :8 8.1 {tu 3} 10.1 {tu 3} 12.1 {tu 3} | :16 10.1 12.2 10.2 8.2 :8 9.3 {tu 3} 7.3 {tu 3} 9.4 {tu 3} :16 7.4 5.4 7.5 5.5 :8 7.5 {tu 3} 5.4 {tu 3} 7.4 {tu 3} |",
+          "confidence": "medium",
+          "notes": "Alternating beats of sixteenths and triplet eighths."
+        },
+        {
+          "number": 5,
+          "label": "A major and E major Pentatonics (Key of A)",
+          "chord": "Bm7",
+          "time_signature": "4/4",
+          "tex": ":8 5.6 {tu 3} 7.6 {tu 3} 9.6 {tu 3} 7.5 {tu 3} 9.5 {tu 3} 7.4 {tu 3} 9.4 {tu 3} 11.4 {tu 3} 9.3 {tu 3} 11.3 {tu 3} 10.2 {tu 3} 12.2 {tu 3} | :16 14.2 12.2 13.3 11.3 9.3 11.4 9.4 11.5 9.3 11.4 9.4 11.5 9.5 7.5 9.6 7.6 |",
+          "confidence": "medium",
+          "notes": "Second bar chord is F#m7. Key signature (3 sharps) not encoded."
+        },
+        {
+          "number": 6,
+          "label": "",
+          "chord": "Bm7",
+          "time_signature": "4/4",
+          "tex": ":8 5.6 {tu 3} 7.6 {tu 3} 9.6 {tu 3} 7.5 {tu 3} 9.5 {tu 3} 7.4 {tu 3} :16 9.4 11.4 9.3 11.3 10.2 12.2 9.1 10.2 | :8 12.2 {tu 3} 9.2 {tu 3} 11.3 {tu 3} 9.3 {tu 3} 11.4 {tu 3} 9.4 {tu 3} :16 9.3 11.4 9.4 11.5 9.5 7.5 9.6 7.6 |",
+          "confidence": "low",
+          "notes": "Last two notes of bar 1 (9.1 then 10.2) uncertain on tab; second bar chord is F#m7. Key signature not encoded."
+        }
+      ]
+    }
+  ],
+  "skipped": []
+}
