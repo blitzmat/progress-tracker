@@ -51,6 +51,15 @@
                                             Metronome: <span x-text="metronomeOn ? 'On' : 'Off'"></span>
                                         </button>
                                     </div>
+                                    <div class="flex items-center gap-3 mb-2 text-sm">
+                                        <button type="button" @click="togglePlay()"
+                                            class="px-3 py-1 rounded-md border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200"
+                                            x-text="playing ? '⏸ Pause' : '▶ Play'"></button>
+                                        <label class="flex items-center gap-2 text-gray-700 dark:text-gray-200">Volume
+                                            <input type="range" min="0" max="1" step="0.05" :value="volume"
+                                                @input="setVolume($event.target.value)">
+                                        </label>
+                                    </div>
                                     <div class="at-wrap">
                                         <div class="at-viewport">
                                             <div wire:ignore id="alphaTab-container"
@@ -58,6 +67,19 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <ul class="mt-4 divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+                                        <template x-for="(segment, i) in segments" :key="i">
+                                            <li>
+                                                <button type="button" @click="jumpTo(i)"
+                                                    class="w-full flex justify-between px-3 py-2 text-left hover:bg-blue-100 dark:hover:bg-blue-900/40"
+                                                    :class="i === currentIndex ? 'bg-blue-100 dark:bg-blue-900/40 font-semibold' : ''">
+                                                    <span x-text="`${i + 1}. ${segment.name}`"></span>
+                                                    <span class="text-gray-500"
+                                                        x-text="`${segment.bars} bars · ${segment.tempo} bpm`"></span>
+                                                </button>
+                                            </li>
+                                        </template>
+                                    </ul>
                                 </div>
 
                                 <button @click="stopTimer()"

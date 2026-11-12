@@ -13,6 +13,22 @@ class FrankGambaleChopBuilderSeeder extends Seeder
 
     private const ROUTINE_REPEATS = 8;
 
+    private const ROUTINE_TARGET_BARS = 16;
+
+    /**
+     * Routine bars per example, overriding the default looping: round => [example number => bars].
+     *
+     * @var array<int, array<int, int>>
+     */
+    private const ROUTINE_BARS = [1 => [1 => 8, 6 => 8]];
+
+    /**
+     * Play order of the examples in a routine when it is not simply book order: round => [example numbers].
+     *
+     * @var array<int, array<int, int>>
+     */
+    private const ROUTINE_ORDER = [2 => [1, 2, 3, 4, 5, 6, 7, 8, 6, 7, 8, 9]];
+
     /**
      * @var array<int, array{name: string, focus: string, feel: string}>
      */
@@ -65,7 +81,7 @@ class FrankGambaleChopBuilderSeeder extends Seeder
     }
 
     /**
-     * One shared routine per round: every example loops ROUTINE_REPEATS times.
+     * One shared routine per round: every example loops up to ROUTINE_REPEATS times, aiming for ROUTINE_TARGET_BARS bars (longer examples play once).
      *
      * @param  array{round: int, title: string, tempo: int|null}  $round
      * @param  array<int, array{0: Activity, 1: array<string, mixed>}>  $activities
@@ -84,11 +100,21 @@ class FrankGambaleChopBuilderSeeder extends Seeder
 
         $routine->items()->delete();
 
-        foreach ($activities as $position => [$activity, $example]) {
+        $byNumber = [];
+        foreach ($activities as [$activity, $example]) {
+            $byNumber[$example['number']] = [$activity, $example];
+        }
+
+        $order = self::ROUTINE_ORDER[$round['round']] ?? array_keys($byNumber);
+
+        foreach (array_values(array_filter($order, fn (int $n) => isset($byNumber[$n]))) as $position => $number) {
+            [$activity, $example] = $byNumber[$number];
+
             $routine->items()->create([
                 'activity_id' => $activity->id,
                 'position' => $position,
-                'bars' => $example['bars'] * self::ROUTINE_REPEATS,
+                'bars' => self::ROUTINE_BARS[$round['round']][$number]
+                    ?? $example['bars'] * max(1, min(self::ROUTINE_REPEATS, intdiv(self::ROUTINE_TARGET_BARS, $example['bars']))),
                 'tempo' => $round['tempo'] ?? self::DEFAULT_TEMPO,
                 'time_signature' => $example['time_signature'],
             ]);

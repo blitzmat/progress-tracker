@@ -70,7 +70,7 @@
           "label": "Triplets",
           "chord": "G",
           "time_signature": "4/4",
-          "tex": ":8 3.6 {tu 3} {h} 5.6 {tu 3} {h} 7.6 {tu 3} 3.5 {tu 3} {h} 5.5 {tu 3} {h} 7.5 {tu 3} 4.4 {tu 3} {h} 5.4 {tu 3} {h} 7.4 {tu 3} 4.3 {tu 3} {h} 5.3 {tu 3} {h} 7.3 {tu 3} | 5.2 {tu 3} {h} 7.2 {tu 3} {h} 8.2 {tu 3} 5.1 {tu 3} {h} 7.1 {tu 3} {h} 8.1 {tu 3} 7.2 {tu 3} {h} 8.2 {tu 3} {h} 10.2 {tu 3} 7.1 {tu 3} {h} 8.1 {tu 3} {h} 10.1 {tu 3} | 8.2 {tu 3} {h} 10.2 {tu 3} {h} 12.2 {tu 3} 8.1 {tu 3} {h} 10.1 {tu 3} {h} 12.1 {tu 3} 7.1 {tu 3} {h} 8.1 {tu 3} {h} 10.1 {tu 3} 7.2 {tu 3} {h} 8.2 {tu 3} {h} 10.2 {tu 3} | 5.3 {tu 3} {h} 7.3 {tu 3} {h} 9.3 {tu 3} 5.4 {tu 3} {h} 7.4 {tu 3} {h} 9.4 {tu 3} 5.5 {tu 3} {h} 7.5 {tu 3} {h} 9.5 {tu 3} 5.6 {tu 3} {h} 7.6 {tu 3} {h} 8.6 {tu 3} |",
+          "tex": ":8 3.6{h} {tu 3} 5.6{h} {tu 3} 7.6 {tu 3} 3.5{h} {tu 3} 5.5{h} {tu 3} 7.5 {tu 3} 4.4{h} {tu 3} 5.4{h} {tu 3} 7.4 {tu 3} 4.3{h} {tu 3} 5.3{h} {tu 3} 7.3 {tu 3} | 5.2{h} {tu 3} 7.2{h} {tu 3} 8.2 {tu 3} 5.1{h} {tu 3} 7.1{h} {tu 3} 8.1 {tu 3} 7.2{h} {tu 3} 8.2{h} {tu 3} 10.2 {tu 3} 7.1{h} {tu 3} 8.1{h} {tu 3} 10.1 {tu 3} | 8.2{h} {tu 3} 10.2{h} {tu 3} 12.2 {tu 3} 8.1{h} {tu 3} 10.1{h} {tu 3} 12.1 {tu 3} 7.1{h} {tu 3} 8.1{h} {tu 3} 10.1 {tu 3} 7.2{h} {tu 3} 8.2{h} {tu 3} 10.2 {tu 3} | 5.3{h} {tu 3} 7.3{h} {tu 3} 9.3 {tu 3} 5.4{h} {tu 3} 7.4{h} {tu 3} 9.4 {tu 3} 5.5{h} {tu 3} 7.5{h} {tu 3} 9.5 {tu 3} 5.6{h} {tu 3} 7.6{h} {tu 3} 8.6 {tu 3} |",
           "confidence": "high",
           "notes": "Chords: G | D7sus | G | D7sus. Hammer-ons (slurs) are only printed on the first two groups; marked on every group per 'etc.'/'simile'."
         },
@@ -79,7 +79,7 @@
           "label": "Scale with string skip - triplets",
           "chord": "Gmaj7",
           "time_signature": "4/4",
-          "tex": ":8 3.6 {tu 3} {h} 5.6 {tu 3} {h} 7.6 {tu 3} 4.4 {tu 3} {h} 5.4 {tu 3} {h} 7.4 {tu 3} 3.5 {tu 3} {h} 5.5 {tu 3} {h} 7.5 {tu 3} 4.3 {tu 3} {h} 5.3 {tu 3} {h} 7.3 {tu 3} | 4.4 {tu 3} {h} 5.4 {tu 3} {h} 7.4 {tu 3} 6.2 {tu 3} {h} 7.2 {tu 3} {h} 8.2 {tu 3} 4.3 {tu 3} {h} 5.3 {tu 3} {h} 7.3 {tu 3} 5.1 {tu 3} {h} 7.1 {tu 3} {h} 8.1 {tu 3} | 7.1 {tu 3} {h} 8.1 {tu 3} {h} 10.1 {tu 3} 5.3 {tu 3} {h} 7.3 {tu 3} {h} 9.3 {tu 3} 7.2 {tu 3} {h} 8.2 {tu 3} {h} 10.2 {tu 3} 5.4 {tu 3} {h} 7.4 {tu 3} {h} 9.4 {tu 3} | 5.3 {tu 3} {h} 7.3 {tu 3} {h} 9.3 {tu 3} 5.5 {tu 3} {h} 7.5 {tu 3} {h} 9.5 {tu 3} 5.4 {tu 3} {h} 7.4 {tu 3} {h} 9.4 {tu 3} 5.6 {tu 3} {h} 7.6 {tu 3} {h} 8.6 {tu 3} |",
+          "tex": ":8 3.6{h} {tu 3} 5.6{h} {tu 3} 7.6 {tu 3} 4.4{h} {tu 3} 5.4{h} {tu 3} 7.4 {tu 3} 3.5{h} {tu 3} 5.5{h} {tu 3} 7.5 {tu 3} 4.3{h} {tu 3} 5.3{h} {tu 3} 7.3 {tu 3} | 4.4{h} {tu 3} 5.4{h} {tu 3} 7.4 {tu 3} 6.2{h} {tu 3} 7.2{h} {tu 3} 8.2 {tu 3} 4.3{h} {tu 3} 5.3{h} {tu 3} 7.3 {tu 3} 5.1{h} {tu 3} 7.1{h} {tu 3} 8.1 {tu 3} | 7.1{h} {tu 3} 8.1{h} {tu 3} 10.1 {tu 3} 5.3{h} {tu 3} 7.3{h} {tu 3} 9.3 {tu 3} 7.2{h} {tu 3} 8.2{h} {tu 3} 10.2 {tu 3} 5.4{h} {tu 3} 7.4{h} {tu 3} 9.4 {tu 3} | 5.3{h} {tu 3} 7.3{h} {tu 3} 9.3 {tu 3} 5.5{h} {tu 3} 7.5{h} {tu 3} 9.5 {tu 3} 5.4{h} {tu 3} 7.4{h} {tu 3} 9.4 {tu 3} 5.6{h} {tu 3} 7.6{h} {tu 3} 8.6 {tu 3} |",
           "confidence": "high",
           "notes": "Chords: Gmaj7 | D7sus | Gmaj7 | D7sus. Hammer-ons printed on the first two groups only; marked on every group per 'etc.'/'simile'."
         },
@@ -88,7 +88,7 @@
           "label": "A minor and E minor Pentatonics",
           "chord": "Dm7",
           "time_signature": "4/4",
-          "tex": ":16 5.6 {h} 8.6 5.5 {h} 7.5 5.4 {h} 7.4 5.3 {h} 7.3 5.2 {h} 8.2 5.1 {h} 8.1 8.2 {h} 10.2 8.1 {h} 10.1 | 10.2 {h} 12.2 10.1 {h} 12.1 7.1 {h} 10.1 8.2 {h} 10.2 7.3 {h} 9.3 7.4 {h} 9.4 7.5 {h} 10.5 7.6 {h} 10.6 |",
+          "tex": ":16 5.6{h} 8.6 5.5{h} 7.5 5.4{h} 7.4 5.3{h} 7.3 5.2{h} 8.2 5.1{h} 8.1 8.2{h} 10.2 8.1{h} 10.1 | 10.2{h} 12.2 10.1{h} 12.1 7.1{h} 10.1 8.2{h} 10.2 7.3{h} 9.3 7.4{h} 9.4 7.5{h} 10.5 7.6{h} 10.6 |",
           "confidence": "high",
           "notes": "Chords: Dm7 | Am7. Hammer-ons printed on the first four pairs only; marked on every pair per 'etc.'."
         },
@@ -97,7 +97,7 @@
           "label": "String Skip Pentatonics - 16th notes",
           "chord": "Dm7",
           "time_signature": "4/4",
-          "tex": ":16 5.6 {h} 8.6 5.4 {h} 7.4 5.5 {h} 7.5 5.3 {h} 7.3 5.4 {h} 7.4 5.2 {h} 8.2 5.3 {h} 7.3 5.1 {h} 8.1 | 7.1 {h} 10.1 7.3 {h} 9.3 8.2 {h} 10.2 7.4 {h} 9.4 7.3 {h} 9.3 7.5 {h} 10.5 7.4 {h} 9.4 7.6 {h} 10.6 |",
+          "tex": ":16 5.6{h} 8.6 5.4{h} 7.4 5.5{h} 7.5 5.3{h} 7.3 5.4{h} 7.4 5.2{h} 8.2 5.3{h} 7.3 5.1{h} 8.1 | 7.1{h} 10.1 7.3{h} 9.3 8.2{h} 10.2 7.4{h} 9.4 7.3{h} 9.3 7.5{h} 10.5 7.4{h} 9.4 7.6{h} 10.6 |",
           "confidence": "high",
           "notes": "Chords: Dm7 | Am7. Hammer-ons printed on the first four pairs only; marked on every pair per 'etc.'."
         },
@@ -106,7 +106,7 @@
           "label": "A major pull-off scale - triplets",
           "chord": "Amaj7",
           "time_signature": "4/4",
-          "tex": ":8 9.6 {tu 3} {h} 7.6 {tu 3} {h} 5.6 {tu 3} 9.5 {tu 3} {h} 7.5 {tu 3} {h} 5.5 {tu 3} 9.4 {tu 3} {h} 7.4 {tu 3} {h} 6.4 {tu 3} 9.3 {tu 3} {h} 7.3 {tu 3} {h} 6.3 {tu 3} | 10.2 {tu 3} {h} 9.2 {tu 3} {h} 7.2 {tu 3} 10.1 {tu 3} {h} 9.1 {tu 3} {h} 7.1 {tu 3} 12.2 {tu 3} {h} 10.2 {tu 3} {h} 9.2 {tu 3} 12.1 {tu 3} {h} 10.1 {tu 3} {h} 9.1 {tu 3} | 14.2 {tu 3} {h} 12.2 {tu 3} {h} 10.2 {tu 3} 14.1 {tu 3} {h} 12.1 {tu 3} {h} 10.1 {tu 3} 12.1 {tu 3} {h} 10.1 {tu 3} {h} 9.1 {tu 3} 12.2 {tu 3} {h} 10.2 {tu 3} {h} 9.2 {tu 3} | 11.3 {tu 3} {h} 9.3 {tu 3} {h} 7.3 {tu 3} 11.4 {tu 3} {h} 9.4 {tu 3} {h} 7.4 {tu 3} 11.5 {tu 3} {h} 9.5 {tu 3} {h} 7.5 {tu 3} 10.6 {tu 3} {h} 9.6 {tu 3} {h} 7.6 {tu 3} |",
+          "tex": ":8 9.6{h} {tu 3} 7.6{h} {tu 3} 5.6 {tu 3} 9.5{h} {tu 3} 7.5{h} {tu 3} 5.5 {tu 3} 9.4{h} {tu 3} 7.4{h} {tu 3} 6.4 {tu 3} 9.3{h} {tu 3} 7.3{h} {tu 3} 6.3 {tu 3} | 10.2{h} {tu 3} 9.2{h} {tu 3} 7.2 {tu 3} 10.1{h} {tu 3} 9.1{h} {tu 3} 7.1 {tu 3} 12.2{h} {tu 3} 10.2{h} {tu 3} 9.2 {tu 3} 12.1{h} {tu 3} 10.1{h} {tu 3} 9.1 {tu 3} | 14.2{h} {tu 3} 12.2{h} {tu 3} 10.2 {tu 3} 14.1{h} {tu 3} 12.1{h} {tu 3} 10.1 {tu 3} 12.1{h} {tu 3} 10.1{h} {tu 3} 9.1 {tu 3} 12.2{h} {tu 3} 10.2{h} {tu 3} 9.2 {tu 3} | 11.3{h} {tu 3} 9.3{h} {tu 3} 7.3 {tu 3} 11.4{h} {tu 3} 9.4{h} {tu 3} 7.4 {tu 3} 11.5{h} {tu 3} 9.5{h} {tu 3} 7.5 {tu 3} 10.6{h} {tu 3} 9.6{h} {tu 3} 7.6 {tu 3} |",
           "confidence": "high",
           "notes": "Chords: Amaj7 | E7sus | Amaj7 | E7sus. Pull-offs printed on the first two groups only; marked on every group per 'etc.'/'simile'."
         },
@@ -115,7 +115,7 @@
           "label": "A major pull-off scale - triplets",
           "chord": "",
           "time_signature": "4/4",
-          "tex": ":8 9.6 {tu 3} {h} 7.6 {tu 3} {h} 5.6 {tu 3} 9.4 {tu 3} {h} 7.4 {tu 3} {h} 6.4 {tu 3} 9.5 {tu 3} {h} 7.5 {tu 3} {h} 5.5 {tu 3} 9.3 {tu 3} {h} 7.3 {tu 3} {h} 6.3 {tu 3} | 9.4 {tu 3} {h} 7.4 {tu 3} {h} 6.4 {tu 3} 10.2 {tu 3} {h} 9.2 {tu 3} {h} 7.2 {tu 3} 9.3 {tu 3} {h} 7.3 {tu 3} {h} 6.3 {tu 3} 10.1 {tu 3} {h} 9.1 {tu 3} {h} 7.1 {tu 3} | 12.1 {tu 3} {h} 10.1 {tu 3} {h} 9.1 {tu 3} 11.3 {tu 3} {h} 9.3 {tu 3} {h} 7.3 {tu 3} 12.2 {tu 3} {h} 10.2 {tu 3} {h} 9.2 {tu 3} 11.4 {tu 3} {h} 9.4 {tu 3} {h} 7.4 {tu 3} | 11.3 {tu 3} {h} 9.3 {tu 3} {h} 7.3 {tu 3} 11.5 {tu 3} {h} 9.5 {tu 3} {h} 7.5 {tu 3} 11.4 {tu 3} {h} 9.4 {tu 3} {h} 7.4 {tu 3} 10.6 {tu 3} {h} 9.6 {tu 3} {h} 7.6 {tu 3} |",
+          "tex": ":8 9.6{h} {tu 3} 7.6{h} {tu 3} 5.6 {tu 3} 9.4{h} {tu 3} 7.4{h} {tu 3} 6.4 {tu 3} 9.5{h} {tu 3} 7.5{h} {tu 3} 5.5 {tu 3} 9.3{h} {tu 3} 7.3{h} {tu 3} 6.3 {tu 3} | 9.4{h} {tu 3} 7.4{h} {tu 3} 6.4 {tu 3} 10.2{h} {tu 3} 9.2{h} {tu 3} 7.2 {tu 3} 9.3{h} {tu 3} 7.3{h} {tu 3} 6.3 {tu 3} 10.1{h} {tu 3} 9.1{h} {tu 3} 7.1 {tu 3} | 12.1{h} {tu 3} 10.1{h} {tu 3} 9.1 {tu 3} 11.3{h} {tu 3} 9.3{h} {tu 3} 7.3 {tu 3} 12.2{h} {tu 3} 10.2{h} {tu 3} 9.2 {tu 3} 11.4{h} {tu 3} 9.4{h} {tu 3} 7.4 {tu 3} | 11.3{h} {tu 3} 9.3{h} {tu 3} 7.3 {tu 3} 11.5{h} {tu 3} 9.5{h} {tu 3} 7.5 {tu 3} 11.4{h} {tu 3} 9.4{h} {tu 3} 7.4 {tu 3} 10.6{h} {tu 3} 9.6{h} {tu 3} 7.6 {tu 3} |",
           "confidence": "high",
           "notes": "No chord symbols printed. Pull-offs printed on the first two groups only; marked on every group per 'etc.'/'simile'."
         },
@@ -124,7 +124,7 @@
           "label": "A minor and E minor Pentatonics - 16th notes",
           "chord": "Dm7",
           "time_signature": "4/4",
-          "tex": ":16 8.6 {h} 5.6 7.5 {h} 5.5 7.4 {h} 5.4 7.3 {h} 5.3 8.2 {h} 5.2 8.1 {h} 5.1 10.2 {h} 8.2 10.1 {h} 8.1 | 12.2 {h} 10.2 12.1 {h} 10.1 10.1 {h} 7.1 10.2 {h} 8.2 9.3 {h} 7.3 9.4 {h} 7.4 10.5 {h} 7.5 10.6 {h} 7.6 |",
+          "tex": ":16 8.6{h} 5.6 7.5{h} 5.5 7.4{h} 5.4 7.3{h} 5.3 8.2{h} 5.2 8.1{h} 5.1 10.2{h} 8.2 10.1{h} 8.1 | 12.2{h} 10.2 12.1{h} 10.1 10.1{h} 7.1 10.2{h} 8.2 9.3{h} 7.3 9.4{h} 7.4 10.5{h} 7.5 10.6{h} 7.6 |",
           "confidence": "high",
           "notes": "Chords: Dm7 | Am7. Pull-offs printed on the first four pairs only; marked on every pair per 'etc.'."
         },
@@ -133,7 +133,7 @@
           "label": "A minor and E minor Pentatonics with string skip - 16th notes",
           "chord": "Dm7",
           "time_signature": "4/4",
-          "tex": ":16 8.6 {h} 5.6 7.4 {h} 5.4 7.5 {h} 5.5 7.3 {h} 5.3 7.4 {h} 5.4 8.2 {h} 5.2 7.3 {h} 5.3 8.1 {h} 5.1 | 10.1 {h} 7.1 9.3 {h} 7.3 10.2 {h} 8.2 9.4 {h} 7.4 9.3 {h} 7.3 10.5 {h} 7.5 9.4 {h} 7.4 10.6 {h} 7.6 |",
+          "tex": ":16 8.6{h} 5.6 7.4{h} 5.4 7.5{h} 5.5 7.3{h} 5.3 7.4{h} 5.4 8.2{h} 5.2 7.3{h} 5.3 8.1{h} 5.1 | 10.1{h} 7.1 9.3{h} 7.3 10.2{h} 8.2 9.4{h} 7.4 9.3{h} 7.3 10.5{h} 7.5 9.4{h} 7.4 10.6{h} 7.6 |",
           "confidence": "high",
           "notes": "Chords: Dm7 | Am7. Pull-offs printed on the first four pairs only; marked on every pair per 'etc.'."
         }

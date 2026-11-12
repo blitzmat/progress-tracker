@@ -9,6 +9,7 @@ const engine = {
     onFinished: null,        // called when playback reaches the end of the score
     onBarChanged: null,      // called with the (zero-based) bar index being played; negative while counting in
     onFirstBeat: null,       // called once the count-in is over and the real score starts
+    onPlayState: null,       // called with true/false when playback starts or pauses
     metronomeOn: true,
     _started: false,
     countInBars: 1,          // silent rest bars prepended to the score; AlphaTab adds its own bar of clicks on top
@@ -158,6 +159,7 @@ const engine = {
 
             this.api.playerStateChanged.on((s) => {
                 console.log('PLAYER STATE:', s);
+                if (this.onPlayState) this.onPlayState(s.state === 1);
             });
 
             this.api.error.on((error) => {
@@ -202,6 +204,22 @@ const engine = {
         if (this.api && this._started) this.api.metronomeVolume = on ? 1 : 0;
     },
 
+    playPause() {
+        if (this.api) this.api.playPause();
+    },
+
+    setVolume(volume) {
+        if (this.api) this.api.masterVolume = volume;
+    },
+
+    // Jumps playback to a zero-based bar of the real score (after the count-in)
+    seekToBar(bar) {
+        const masterBar = this.api?.score?.masterBars[bar + this.countInBars];
+        if (!masterBar) return;
+        this.api.tickPosition = masterBar.start;
+        this._started = true;
+    },
+
     // Basic controls
     play() {
         if (!this.api) return;
@@ -223,6 +241,7 @@ const engine = {
         this.onFinished = null;
         this.onBarChanged = null;
         this.onFirstBeat = null;
+        this.onPlayState = null;
         this._started = false;
     },
 };

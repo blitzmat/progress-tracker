@@ -168,6 +168,8 @@ window.routineTimerData = function ($wire) {
 
         countingIn: false,
         metronomeOn: true,
+        playing: false,
+        volume: 0.5,
         cleanedUp: false,
 
         get current() {
@@ -215,6 +217,26 @@ window.routineTimerData = function ($wire) {
             this.play();
         },
 
+        togglePlay() {
+            window.alphaTabEngine?.playPause();
+        },
+
+        setVolume(value) {
+            this.volume = Number(value);
+            window.alphaTabEngine?.setVolume(this.volume);
+        },
+
+        // Skipped items are not logged; going back never re-logs finished ones
+        jumpTo(index) {
+            if (this.cleanedUp || !this.segments[index]) return;
+            this.finishedCount = Math.max(this.finishedCount, index);
+            this.currentIndex = index;
+            this.currentBar = 0;
+            this.countingIn = false;
+            window.alphaTabEngine?.seekToBar(this.starts[index]);
+            if (!this.playing) window.alphaTabEngine?.play();
+        },
+
         toggleMetronome() {
             this.metronomeOn = !this.metronomeOn;
             window.alphaTabEngine?.setMetronome(this.metronomeOn);
@@ -229,6 +251,9 @@ window.routineTimerData = function ($wire) {
             engine.onFirstBeat = () => {
                 this.countingIn = false;
             };
+            engine.onPlayState = (playing) => {
+                this.playing = playing;
+            };
             engine.onBarChanged = (bar) => this.onBar(bar);
             engine.onFinished = () => {
                 // a stop before the last bar means the player quit early; keep the score visible instead of tearing it down
@@ -238,7 +263,8 @@ window.routineTimerData = function ($wire) {
                 }
                 this.completeThrough(this.segments.length - 1);
             };
-            engine.playOnce(this.segments.find(s => s.volume)?.volume ?? 0.5);
+            this.volume = this.segments.find(s => s.volume)?.volume ?? 0.5;
+            engine.playOnce(this.volume);
         },
 
         onBar(bar) {
@@ -247,13 +273,16 @@ window.routineTimerData = function ($wire) {
             while (index + 1 < this.segments.length && bar >= this.starts[index + 1]) {
                 index++;
             }
+            while (index > 0 && bar >= 0 && bar < this.starts[index]) {
+                index--;
+            }
 
             this.currentBar = Math.max(0, bar - this.starts[index]);
 
             if (index > this.currentIndex) {
                 this.completeThrough(index - 1);
-                this.currentIndex = index;
             }
+            this.currentIndex = index;
         },
 
         // Reports every item up to and including `last` that has not been reported yet
