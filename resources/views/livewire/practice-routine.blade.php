@@ -71,10 +71,10 @@
                                         <template x-for="(segment, i) in segments" :key="i">
                                             <li>
                                                 <button type="button" @click="jumpTo(i)"
-                                                    class="w-full flex justify-between px-3 py-2 text-left hover:bg-blue-100 dark:hover:bg-blue-900/40"
+                                                    class="w-full flex justify-between px-3 py-2 text-left text-gray-900 dark:text-white hover:bg-blue-100 dark:hover:bg-blue-900/40"
                                                     :class="i === currentIndex ? 'bg-blue-100 dark:bg-blue-900/40 font-semibold' : ''">
                                                     <span x-text="`${i + 1}. ${segment.name}`"></span>
-                                                    <span class="text-gray-500"
+                                                    <span class="text-gray-500 dark:text-white"
                                                         x-text="`${segment.bars} bars · ${segment.tempo} bpm`"></span>
                                                 </button>
                                             </li>

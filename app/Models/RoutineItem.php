@@ -10,7 +10,7 @@ class RoutineItem extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['routine_id', 'activity_id', 'position', 'bars', 'tempo', 'time_signature'];
+    protected $fillable = ['routine_id', 'activity_id', 'position', 'bars', 'count_in_bars', 'tempo', 'time_signature'];
 
     public function routine(): BelongsTo
     {

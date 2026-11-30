@@ -90,7 +90,7 @@
           "label": "Root, 5th and 10th String Skips",
           "chord": "A",
           "time_signature": "4/4",
-          "tex": ":8 5.6 {tu 3} 7.5 {tu 3} 6.3 {tu 3} 5.5 {tu 3} 7.4 {tu 3} 7.2 {tu 3} 7.6 {tu 3} 9.5 {tu 3} 7.3 {tu 3} 7.5 {tu 3} 9.4 {tu 3} 9.1 {tu 3} | 5.6 {tu 3} 7.5 {tu 3} 6.3 {tu 3} 5.5 {tu 3} 7.4 {tu 3} 7.2 {tu 3} 7.6 {tu 3} 9.5 {tu 3} 7.3 {tu 3} 7.5 {tu 3} 9.4 {tu 3} 9.1 {tu 3} | :8 7.4 {tu 3} 9.3 {tu 3} 9.1 {tu 3} 9.4 {tu 3} 11.3 {tu 3} 10.1 {tu 3} 6.4 {tu 3} 7.3 {tu 3} 7.1 {tu 3} 7.4 {tu 3} 9.3 {tu 3} 9.1 {tu 3} | 4.4 {tu 3} 6.3 {tu 3} 5.1 {tu 3} 6.4 {tu 3} 7.3 {tu 3} 7.1 {tu 3} 7.6 {tu 3} 9.5 {tu 3} 7.3 {tu 3} :4 (7.5 9.4 9.3 9.2) |",
+          "tex": ":8 5.6 {tu 3} 7.5 {tu 3} 6.3 {tu 3} 5.5 {tu 3} 7.4 {tu 3} 7.2 {tu 3} 7.6 {tu 3} 9.5 {tu 3} 7.3 {tu 3} 7.5 {tu 3} 9.4 {tu 3} 9.2 {tu 3} | 5.6 {tu 3} 7.5 {tu 3} 6.3 {tu 3} 5.5 {tu 3} 7.4 {tu 3} 7.2 {tu 3} 7.6 {tu 3} 9.5 {tu 3} 7.3 {tu 3} 7.5 {tu 3} 9.4 {tu 3} 9.2 {tu 3} | :8 7.4 {tu 3} 9.3 {tu 3} 9.1 {tu 3} 9.4 {tu 3} 11.3 {tu 3} 10.1 {tu 3} 6.4 {tu 3} 7.3 {tu 3} 7.1 {tu 3} 7.4 {tu 3} 9.3 {tu 3} 9.1 {tu 3} | 4.4 {tu 3} 6.3 {tu 3} 5.1 {tu 3} 6.4 {tu 3} 7.3 {tu 3} 7.1 {tu 3} 7.6 {tu 3} 9.5 {tu 3} 7.3 {tu 3} :4 (7.5 9.4 9.3 9.2) |",
           "confidence": "medium",
           "notes": "Chords A D Bm E, one triplet per beat; two identical bars; key signature A major (3 sharps). Strings verified as root/5th/10th of each chord. Merged with continuation page."
         }

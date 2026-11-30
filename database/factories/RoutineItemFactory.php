@@ -22,6 +22,7 @@ class RoutineItemFactory extends Factory
             'activity_id' => Activity::factory()->system(),
             'position' => 0,
             'bars' => 8,
+            'count_in_bars' => 0,
             'tempo' => null,
             'time_signature' => null,
         ];

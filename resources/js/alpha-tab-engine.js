@@ -12,6 +12,7 @@ const engine = {
     onPlayState: null,       // called with true/false when playback starts or pauses
     metronomeOn: true,
     _started: false,
+    leadInBars: new Set(),   // zero-based real-score bars that are count-ins before a routine item
     countInBars: 1,          // silent rest bars prepended to the score; AlphaTab adds its own bar of clicks on top
 
     // One rest bar per count-in bar
@@ -46,17 +47,29 @@ const engine = {
 
     // Builds one continuous score from consecutive segments: { tex|null, bars, tempo, timeSignature }.
     // Each segment sets its own tempo/time signature on its first bar; segments without notation become rests.
+    // A segment with `count_in_bars` gets that many silent, clicking rest bars in front of it (score bars after the start count-in).
     buildSequenceTex(segments) {
+        this.leadInBars = new Set();
+        let scoreBar = 0;
+
         const bars = segments.map((segment, index) => {
             // the first segment's tempo lives in the score header, later ones are set on their first bar
             const timeSignature = segment.time_signature || segment.timeSignature || '4/4';
             const [num, den] = timeSignature.split('/').map(Number);
             const meta = `${index === 0 ? '' : `\\tempo ${segment.tempo} `}\\ts ${num} ${den}`;
             const tex = (segment.tex || '').trim();
+            const rest = `:${den} ` + Array(num).fill('r').join(' ');
+            const leadIn = Math.max(0, Number(segment.count_in_bars) || 0);
+
+            const leadInTex = Array.from({ length: leadIn }, (_, i) => {
+                this.leadInBars.add(scoreBar + i);
+                return i === 0 ? `${meta} ${rest}` : rest;
+            });
+            scoreBar += leadIn + segment.bars;
+            const withLeadIn = (body) => [...leadInTex, body].join(' | ');
 
             if (tex === '') {
-                const rest = `:${den} ` + Array(num).fill('r').join(' ');
-                return Array.from({ length: segment.bars }, (_, i) => (i === 0 ? `${meta} ${rest}` : rest)).join(' | ');
+                return withLeadIn(Array.from({ length: segment.bars }, (_, i) => (i === 0 && leadIn === 0 ? `${meta} ${rest}` : rest)).join(' | '));
             }
 
             const unit = this.buildBody({ tex, bars: segment.bars, tempo: segment.tempo, timeSignature })
@@ -69,7 +82,7 @@ const engine = {
             const first = unit[0].startsWith(':') ? unit[0] : `${firstDuration ?? ':4'} ${unit[0]}`;
             unit[0] = `${meta} ${first}`;
 
-            return unit.join(' | ');
+            return withLeadIn(unit.join(' | '));
         });
 
         const first = segments[0].time_signature || segments[0].timeSignature || '4/4';
@@ -79,6 +92,8 @@ const engine = {
 
     async render(container, settings) {
         console.log('RENDER CALLED');
+
+        this.leadInBars = new Set();
 
         const body = this.buildBody(settings);
         const timeSignature = settings.timeSignature || '4/4';
@@ -146,8 +161,12 @@ const engine = {
 
                 if (bar >= 0 && !this._started) {
                     this._started = true;
-                    this.api.metronomeVolume = this.metronomeOn ? 1 : 0;
                     if (this.onFirstBeat) this.onFirstBeat();
+                }
+
+                // lead-in bars between routine items always click, like the start count-in
+                if (bar >= 0) {
+                    this.api.metronomeVolume = this.metronomeOn || this.leadInBars.has(bar) ? 1 : 0;
                 }
 
                 if (this.onBarChanged) this.onBarChanged(bar);

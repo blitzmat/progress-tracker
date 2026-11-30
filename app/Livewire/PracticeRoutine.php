@@ -252,6 +252,7 @@ class PracticeRoutine extends Component
                 'tempo' => max(20, (int) round((int) ($item->tempo ?: $activity->getAlphaTabSetting('default_tempo', 120)) * $percent / 100)),
                 'time_signature' => (string) ($item->time_signature ?: $activity->getAlphaTabSetting('default_time_signature', '4/4')),
                 'volume' => (float) $activity->getAlphaTabSetting('default_volume', 0.5),
+                'count_in_bars' => max(0, (int) $item->count_in_bars),
             ];
         })->values()->all();
 

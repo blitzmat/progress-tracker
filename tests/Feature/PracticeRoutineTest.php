@@ -120,6 +120,22 @@ class PracticeRoutineTest extends TestCase
         );
     }
 
+    public function test_segments_carry_the_item_count_in_bars_defaulting_to_none(): void
+    {
+        $user = User::factory()->create();
+        $activity = Activity::factory()->system()->create(['widget_settings' => $this->notation()]);
+        $routine = Routine::factory()->for($user)->create();
+        RoutineItem::factory()->for($routine)->create(['activity_id' => $activity->id, 'position' => 0]);
+        RoutineItem::factory()->for($routine)->create(['activity_id' => $activity->id, 'position' => 1, 'count_in_bars' => 1]);
+
+        $segments = Livewire::actingAs($user)->test(PracticeRoutine::class)
+            ->call('selectRoutine', $routine->id)
+            ->call('startRoutine')
+            ->get('routineSegments');
+
+        $this->assertSame([0, 1], array_column($segments, 'count_in_bars'));
+    }
+
     public function test_item_completed_logs_one_entry_per_item_and_ends_after_the_last(): void
     {
         $user = User::factory()->create();

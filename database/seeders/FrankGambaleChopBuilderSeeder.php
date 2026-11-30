@@ -11,6 +11,26 @@ class FrankGambaleChopBuilderSeeder extends Seeder
 {
     private const DEFAULT_TEMPO = 120;
 
+    private const DEFAULT_VOLUME = 1.0;
+
+    private const BONUS_ROUND = 11;
+
+    private const BONUS_FIRST_BOOK_EXAMPLE = 8;
+
+    /**
+     * Examples the book only notates in 16ths, also played in 8ths first: round => [example => [8th-note cycles, 16th-note cycles]].
+     *
+     * @var array<int, array<int, array{int, int}>>
+     */
+    private const EIGHTH_NOTE_EXAMPLES = [5 => [1 => [1, 4], 2 => [1, 4], 3 => [2, 8], 4 => [2, 4]]];
+
+    /**
+     * Examples whose first bars are played twice as a block before continuing: round => [example number => bars in the block].
+     *
+     * @var array<int, array<int, int>>
+     */
+    private const DOUBLED_INTRO_BARS = [10 => [2 => 4]];
+
     private const ROUTINE_REPEATS = 8;
 
     private const ROUTINE_TARGET_BARS = 16;
@@ -20,7 +40,21 @@ class FrankGambaleChopBuilderSeeder extends Seeder
      *
      * @var array<int, array<int, int>>
      */
-    private const ROUTINE_BARS = [1 => [1 => 8, 6 => 8]];
+    private const ROUTINE_BARS = [1 => [6 => 8, 7 => 8], 7 => [4 => 8]];
+
+    /**
+     * Fixed number of times every example of a round loops in its routine, instead of looping up to the target bars: round => repeats.
+     *
+     * @var array<int, int>
+     */
+    private const ROUND_REPEATS = [10 => 2];
+
+    /**
+     * Count-in bars (one 4/4 bar of clicks each) played before an example in a routine: round => [example number => bars].
+     *
+     * @var array<int, array<int, int>>
+     */
+    private const ROUTINE_COUNT_IN = [7 => [2 => 2, 6 => 2], 9 => [3 => 2, 5 => 2, 7 => 2], 10 => [2 => 2, 3 => 2]];
 
     /**
      * Play order of the examples in a routine when it is not simply book order: round => [example numbers].
@@ -36,13 +70,14 @@ class FrankGambaleChopBuilderSeeder extends Seeder
         1 => ['name' => 'Warm-Up', 'focus' => 'Alternate Picking (Triplets)', 'feel' => 'Eighth-note triplets at 120 BPM'],
         2 => ['name' => 'Warm-Up', 'focus' => 'Alternate Picking (16th Notes)', 'feel' => '16th notes at 120 BPM'],
         3 => ['name' => 'Combination', 'focus' => 'Triplets & 16th-Note Rhythms', 'feel' => 'Shifting between triplets & 16th notes at 120 BPM'],
-        4 => ['name' => 'Scale Workout', 'focus' => 'Modes & Scale Sequences', 'feel' => '16th notes across Major, Melodic, & Harmonic Minor modes'],
+        4 => ['name' => 'Scale Workout', 'focus' => 'Major Scale Modes & Sequences', 'feel' => '16th notes across the Major scale modes'],
         5 => ['name' => 'Interval Scales', 'focus' => '3rds, 4ths, 5ths, & 6ths', 'feel' => '16th-note intervallic jumps'],
         6 => ['name' => 'Chromatic', 'focus' => 'Chromatic Patterns', 'feel' => '16th-note linear runs'],
         7 => ['name' => 'String Skipping', 'focus' => 'Wide Intervallic Arpeggios', 'feel' => '16th-note string-skipping shapes'],
         8 => ['name' => 'Sweep Picking', 'focus' => 'Triad Arpeggios', 'feel' => 'Sextuplets / 16th-note sweep sweeps'],
         9 => ['name' => 'Legato', 'focus' => 'Hammer-ons & Pull-offs', 'feel' => 'Triplets and 16th-note legato runs'],
         10 => ['name' => 'Cool Down', 'focus' => 'Stretch Voicings & Chords', 'feel' => 'Half notes, quarter notes, & slow arpeggiated stretches'],
+        11 => ['name' => 'Bonus Minor Modes & Diminished', 'focus' => 'Melodic & Harmonic Minor Modes, Diminished & Whole-Tone Scales', 'feel' => '16th notes at 120 BPM'],
     ];
 
     public function run(): void
@@ -51,6 +86,8 @@ class FrankGambaleChopBuilderSeeder extends Seeder
             ['user_id' => null, 'name' => 'Frank Gambale – Chop Builder'],
             ['description' => 'Exercises from Frank Gambale\'s Chop Builder – The Ultimate Guitar Workout.'],
         );
+
+        $this->renameActivitiesMovedToRoundEleven($goal);
 
         foreach ($this->rounds() as $round) {
             $activities = [];
@@ -67,7 +104,7 @@ class FrankGambaleChopBuilderSeeder extends Seeder
                     'alpha_tab' => [
                         'tex' => $example['tex'],
                         'default_tempo' => $round['tempo'] ?? self::DEFAULT_TEMPO,
-                        'default_volume' => 0.5,
+                        'default_volume' => self::DEFAULT_VOLUME,
                         'default_time_signature' => $example['time_signature'],
                     ],
                 ];
@@ -81,6 +118,33 @@ class FrankGambaleChopBuilderSeeder extends Seeder
     }
 
     /**
+     * Round 4 Examples 8+ now live in Round 11. Rename their existing activities in place (keeping ids and logged entries)
+     * and drop the old Bonus Round routine, which is rebuilt as Round 11.
+     */
+    private function renameActivitiesMovedToRoundEleven(Goal $goal): void
+    {
+        Routine::whereNull('user_id')->where('name', 'like', 'Chop Builder – Bonus Round:%')->delete();
+
+        Activity::whereNull('user_id')
+            ->where('goal_id', $goal->id)
+            ->where(fn ($q) => $q->where('name', 'like', 'Round 4 – Example %')->orWhere('name', 'like', 'Bonus Round – Example %'))
+            ->get()
+            ->each(function (Activity $a): void {
+                if (str_starts_with($a->name, 'Bonus Round')) {
+                    $a->update(['name' => preg_replace('/^Bonus Round/', 'Round 11', $a->name)]);
+
+                    return;
+                }
+
+                $number = (int) preg_replace('/^Round 4 – Example (\\d+).*/', '$1', $a->name);
+                if ($number >= self::BONUS_FIRST_BOOK_EXAMPLE) {
+                    $new = $number - (self::BONUS_FIRST_BOOK_EXAMPLE - 1);
+                    $a->update(['name' => preg_replace('/^Round 4 – Example \\d+/', "Round 11 – Example {$new}", $a->name)]);
+                }
+            });
+    }
+
+    /**
      * One shared routine per round: every example loops up to ROUTINE_REPEATS times, aiming for ROUTINE_TARGET_BARS bars (longer examples play once).
      *
      * @param  array{round: int, title: string, tempo: int|null}  $round
@@ -88,13 +152,14 @@ class FrankGambaleChopBuilderSeeder extends Seeder
      */
     private function seedRoutine(array $round, array $activities): void
     {
+        $prefix = "Chop Builder – Round {$round['round']}:";
         $routine = Routine::firstOrCreate([
             'user_id' => null,
-            'name' => "Chop Builder – Round {$round['round']}: {$round['title']}",
+            'name' => "{$prefix} {$round['title']}",
         ]);
 
         Routine::whereNull('user_id')
-            ->where('name', 'like', "Chop Builder – Round {$round['round']}:%")
+            ->where('name', 'like', "{$prefix}%")
             ->where('id', '!=', $routine->id)
             ->delete();
 
@@ -113,8 +178,9 @@ class FrankGambaleChopBuilderSeeder extends Seeder
             $routine->items()->create([
                 'activity_id' => $activity->id,
                 'position' => $position,
+                'count_in_bars' => self::ROUTINE_COUNT_IN[$round['round']][$number] ?? 0,
                 'bars' => self::ROUTINE_BARS[$round['round']][$number]
-                    ?? $example['bars'] * max(1, min(self::ROUTINE_REPEATS, intdiv(self::ROUTINE_TARGET_BARS, $example['bars']))),
+                    ?? $example['bars'] * (self::ROUND_REPEATS[$round['round']] ?? max(1, min(self::ROUTINE_REPEATS, intdiv(self::ROUTINE_TARGET_BARS, $example['bars'])))),
                 'tempo' => $round['tempo'] ?? self::DEFAULT_TEMPO,
                 'time_signature' => $example['time_signature'],
             ]);
@@ -151,8 +217,19 @@ class FrankGambaleChopBuilderSeeder extends Seeder
                 $rounds[$number]['tempo'] ??= $round['tempo'] ?? null;
 
                 foreach ($round['examples'] as $example) {
-                    $rounds[$number]['examples'][(int) $example['number']] ??= $this->example(
-                        $number, (int) $example['number'], $example['label'] ?? '', $rounds[$number]['title'], $example['chord'] ?? '',
+                    $target = $number;
+                    $exampleNumber = (int) $example['number'];
+
+                    if ($number === 4 && $exampleNumber >= self::BONUS_FIRST_BOOK_EXAMPLE) {
+                        $target = self::BONUS_ROUND;
+                        $exampleNumber -= self::BONUS_FIRST_BOOK_EXAMPLE - 1;
+                        $rounds[$target]['round'] = $target;
+                        $rounds[$target]['title'] ??= 'Bonus Minor Modes & Diminished';
+                        $rounds[$target]['tempo'] ??= null;
+                    }
+
+                    $rounds[$target]['examples'][$exampleNumber] ??= $this->example(
+                        $target, $exampleNumber, $example['label'] ?? '', $rounds[$target]['title'], $example['chord'] ?? '',
                         $example['tex'], $example['time_signature'] ?? '4/4',
                     );
                 }
@@ -182,8 +259,29 @@ class FrankGambaleChopBuilderSeeder extends Seeder
     /**
      * @return array{number: int, name: string, description: string, tex: string, time_signature: string, bars: int}
      */
+    /**
+     * Re-notate a 16th-note tex as 8ths, regrouped to eight notes per bar.
+     */
+    private function eighthNoteVersion(string $tex): string
+    {
+        $notes = preg_split('/\s+/', trim(str_replace(['|', ':16'], ' ', $tex)), -1, PREG_SPLIT_NO_EMPTY);
+
+        return ':8 '.collect($notes)->chunk(8)->map(fn ($bar) => $bar->implode(' '))->implode(' | ').' |';
+    }
+
     private function example(int $round, int $number, string $label, string $title, string $detail, string $tex, string $timeSignature): array
     {
+        if (isset(self::EIGHTH_NOTE_EXAMPLES[$round][$number])) {
+            [$eighthCycles, $sixteenthCycles] = self::EIGHTH_NOTE_EXAMPLES[$round][$number];
+            $tex = implode(' ', array_fill(0, $eighthCycles, $this->eighthNoteVersion($tex))).' '.implode(' ', array_fill(0, $sixteenthCycles, trim($tex)));
+        }
+
+        $introBars = self::DOUBLED_INTRO_BARS[$round][$number] ?? 0;
+        if ($introBars > 0) {
+            $bars = array_values(array_filter(array_map('trim', explode('|', $tex)), fn (string $bar) => $bar !== ''));
+            $tex = implode(' | ', [...array_slice($bars, 0, $introBars), ...$bars]).' |';
+        }
+
         $name = "Round {$round} – Example {$number}".($label !== '' ? " ({$label})" : '');
 
         return [

@@ -193,7 +193,7 @@ window.routineTimerData = function ($wire) {
             let offset = 0;
             this.starts = this.segments.map((segment) => {
                 const start = offset;
-                offset += segment.bars;
+                offset += (segment.count_in_bars || 0) + segment.bars;
                 return start;
             });
             this.totalBars = offset;
@@ -277,7 +277,9 @@ window.routineTimerData = function ($wire) {
                 index--;
             }
 
-            this.currentBar = Math.max(0, bar - this.starts[index]);
+            const leadIn = this.segments[index].count_in_bars || 0;
+            this.currentBar = Math.max(0, bar - this.starts[index] - leadIn);
+            this.countingIn = bar >= 0 && bar < this.starts[index] + leadIn;
 
             if (index > this.currentIndex) {
                 this.completeThrough(index - 1);
