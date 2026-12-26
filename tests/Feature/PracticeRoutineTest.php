@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Livewire\PracticeRoutine;
 use App\Models\Activity;
+use App\Models\Entry;
 use App\Models\Routine;
 use App\Models\RoutineItem;
 use App\Models\User;
@@ -23,9 +24,51 @@ class PracticeRoutineTest extends TestCase
         return ['alpha_tab' => ['tex' => ':8 1.1 2.1 | 3.1 4.1', 'default_tempo' => 90, 'default_time_signature' => '4/4']];
     }
 
-    public function test_guests_are_redirected(): void
+    public function test_guests_can_view_and_run_shared_routines_without_saving_entries(): void
     {
-        $this->get(route('practice-routine'))->assertRedirect(route('login'));
+        $activity = Activity::factory()->system()->create(['widget_settings' => $this->notation()]);
+        $routine = Routine::factory()->create(['user_id' => null, 'name' => 'Shared Warm up']);
+        $routine->items()->create(['activity_id' => $activity->id, 'position' => 1, 'bars' => 4]);
+
+        $this->get(route('practice-routine'))->assertOk()->assertSee('Shared Warm up');
+
+        Livewire::test(PracticeRoutine::class, ['routine' => $routine->id])
+            ->call('startRoutine')
+            ->assertSet('running', true)
+            ->call('itemCompleted', 0)
+            ->assertSet('running', false);
+
+        $this->assertSame(0, Entry::count());
+    }
+
+    public function test_routine_can_be_opened_via_path(): void
+    {
+        $routine = Routine::factory()->system()->create(['name' => 'Shared Warm up']);
+
+        Livewire::test(PracticeRoutine::class, ['routine' => $routine->id])
+            ->assertSet('selectedRoutineId', $routine->id)
+            ->assertSee('Shared Warm up');
+    }
+
+    public function test_legacy_query_string_redirects_to_routine_path(): void
+    {
+        $routine = Routine::factory()->system()->create();
+
+        $this->get(route('practice-routine', ['routine' => $routine->id]).'?routine='.$routine->id)->assertOk();
+        $this->get('/practice-routine?routine='.$routine->id)
+            ->assertRedirect(route('practice-routine', $routine->id));
+    }
+
+    public function test_guests_cannot_create_or_copy_routines(): void
+    {
+        $routine = Routine::factory()->create(['user_id' => null]);
+
+        Livewire::test(PracticeRoutine::class)
+            ->set('newRoutineName', 'Mine')
+            ->call('createRoutine')
+            ->call('copyRoutine', $routine->id);
+
+        $this->assertSame(1, Routine::count());
     }
 
     public function test_user_can_create_routine_and_add_items(): void
@@ -67,29 +110,46 @@ class PracticeRoutineTest extends TestCase
         $user = User::factory()->create();
         $item = RoutineItem::factory()->create();
 
+        $this->actingAs($user)->get(route('practice-routine', $item->routine_id))->assertNotFound();
+
         Livewire::actingAs($user)->test(PracticeRoutine::class)
-            ->call('selectRoutine', $item->routine_id)
-            ->assertSet('selectedRoutineId', null)
             ->call('removeItem', $item->id);
 
         $this->assertModelExists($item);
     }
 
-    public function test_tempo_percent_scales_segment_tempos_and_is_clamped(): void
+    public function test_start_tempo_defaults_to_first_item_and_applies_to_all_segments_clamped(): void
     {
         $user = User::factory()->create();
         $activity = Activity::factory()->system()->create(['widget_settings' => $this->notation()]);
         $routine = Routine::factory()->for($user)->create();
         RoutineItem::factory()->for($routine)->create(['activity_id' => $activity->id, 'position' => 0, 'tempo' => 100]);
 
-        $component = Livewire::actingAs($user)->test(PracticeRoutine::class)
-            ->call('selectRoutine', $routine->id)
-            ->set('tempoPercent', 80)
-            ->call('startRoutine');
+        $component = Livewire::actingAs($user)->test(PracticeRoutine::class, ['routine' => $routine->id]);
+        $this->assertSame(100, $component->get('startTempo'));
+
+        $component->set('startTempo', 80)->call('startRoutine');
         $this->assertSame(80, $component->get('routineSegments')[0]['tempo']);
 
-        $component->call('stopTimer')->set('tempoPercent', 500)->call('startRoutine');
-        $this->assertSame(200, $component->get('routineSegments')[0]['tempo']);
+        $component->call('stopTimer')->set('startTempo', 500)->call('startRoutine');
+        $this->assertSame(300, $component->get('routineSegments')[0]['tempo']);
+    }
+
+    public function test_start_tempo_follows_first_item_until_edited(): void
+    {
+        $user = User::factory()->create();
+        $activity = Activity::factory()->system()->create(['widget_settings' => $this->notation()]);
+        $routine = Routine::factory()->for($user)->create();
+
+        $component = Livewire::actingAs($user)->test(PracticeRoutine::class, ['routine' => $routine->id]);
+        RoutineItem::factory()->for($routine)->create(['activity_id' => $activity->id, 'position' => 0, 'tempo' => 90]);
+        RoutineItem::factory()->for($routine)->create(['activity_id' => $activity->id, 'position' => 1, 'tempo' => 60]);
+
+        $component->call('$refresh');
+        $this->assertSame(90, $component->get('startTempo'));
+
+        $component->call('startRoutine');
+        $this->assertSame([90, 60], array_column($component->get('routineSegments'), 'tempo'));
     }
 
     public function test_start_builds_one_segment_per_item_with_defaults_and_rest_for_plain_activities(): void
@@ -101,8 +161,7 @@ class PracticeRoutineTest extends TestCase
         RoutineItem::factory()->for($routine)->create(['activity_id' => $notated->id, 'position' => 0, 'bars' => 4]);
         RoutineItem::factory()->for($routine)->create(['activity_id' => $plain->id, 'position' => 1, 'bars' => 2, 'tempo' => 60, 'time_signature' => '3/4']);
 
-        $component = Livewire::actingAs($user)->test(PracticeRoutine::class)
-            ->call('selectRoutine', $routine->id)
+        $component = Livewire::actingAs($user)->test(PracticeRoutine::class, ['routine' => $routine->id])
             ->call('startRoutine')
             ->assertSet('running', true)
             ->assertSet('timerActive', true);
@@ -128,8 +187,7 @@ class PracticeRoutineTest extends TestCase
         RoutineItem::factory()->for($routine)->create(['activity_id' => $activity->id, 'position' => 0]);
         RoutineItem::factory()->for($routine)->create(['activity_id' => $activity->id, 'position' => 1, 'count_in_bars' => 1]);
 
-        $segments = Livewire::actingAs($user)->test(PracticeRoutine::class)
-            ->call('selectRoutine', $routine->id)
+        $segments = Livewire::actingAs($user)->test(PracticeRoutine::class, ['routine' => $routine->id])
             ->call('startRoutine')
             ->get('routineSegments');
 
@@ -144,8 +202,7 @@ class PracticeRoutineTest extends TestCase
         $first = RoutineItem::factory()->for($routine)->create(['position' => 0, 'bars' => 30, 'tempo' => 120]);
         $second = RoutineItem::factory()->for($routine)->create(['position' => 1, 'bars' => 90, 'tempo' => 120]);
 
-        Livewire::actingAs($user)->test(PracticeRoutine::class)
-            ->call('selectRoutine', $routine->id)
+        Livewire::actingAs($user)->test(PracticeRoutine::class, ['routine' => $routine->id])
             ->call('startRoutine')
             ->call('itemCompleted', 0)
             ->call('itemCompleted', 0)
@@ -177,8 +234,7 @@ class PracticeRoutineTest extends TestCase
         $routine = Routine::factory()->create(['user_id' => $user->id]);
         $item = RoutineItem::factory()->create(['routine_id' => $routine->id, 'activity_id' => $activity->id, 'bars' => 4]);
 
-        Livewire::actingAs($user)->test(PracticeRoutine::class)
-            ->call('selectRoutine', $routine->id)
+        Livewire::actingAs($user)->test(PracticeRoutine::class, ['routine' => $routine->id])
             ->call('editItem', $item->id)
             ->assertSet('editingBars', 4)
             ->set('editingActivityId', $other->id)
@@ -200,8 +256,7 @@ class PracticeRoutineTest extends TestCase
         $routine = Routine::factory()->create(['user_id' => $user->id]);
         $item = RoutineItem::factory()->create(['routine_id' => $routine->id, 'bars' => 4]);
 
-        Livewire::actingAs($user)->test(PracticeRoutine::class)
-            ->call('selectRoutine', $routine->id)
+        Livewire::actingAs($user)->test(PracticeRoutine::class, ['routine' => $routine->id])
             ->call('editItem', $item->id)
             ->set('editingBars', 0)
             ->call('updateItem')
@@ -240,9 +295,8 @@ class PracticeRoutineTest extends TestCase
         $shared = Routine::factory()->system()->create(['name' => 'Shared one']);
         RoutineItem::factory()->for($shared)->create(['activity_id' => $activity->id, 'bars' => 4]);
 
-        Livewire::actingAs($user)->test(PracticeRoutine::class)
+        Livewire::actingAs($user)->test(PracticeRoutine::class, ['routine' => $shared->id])
             ->assertSee('Shared one')
-            ->call('selectRoutine', $shared->id)
             ->assertSet('selectedRoutineId', $shared->id)
             ->call('startRoutine')
             ->assertSet('running', true);
@@ -255,8 +309,7 @@ class PracticeRoutineTest extends TestCase
         $shared = Routine::factory()->system()->create();
         $item = RoutineItem::factory()->for($shared)->create(['activity_id' => $activity->id, 'bars' => 4]);
 
-        Livewire::actingAs($user)->test(PracticeRoutine::class)
-            ->call('selectRoutine', $shared->id)
+        Livewire::actingAs($user)->test(PracticeRoutine::class, ['routine' => $shared->id])
             ->set('itemActivityId', $activity->id)
             ->call('addItem')
             ->call('editItem', $item->id)
@@ -274,10 +327,8 @@ class PracticeRoutineTest extends TestCase
         $user = User::factory()->create();
         $routine = Routine::factory()->create(['name' => 'Secret']);
 
-        Livewire::actingAs($user)->test(PracticeRoutine::class)
-            ->assertDontSee('Secret')
-            ->call('selectRoutine', $routine->id)
-            ->assertSet('selectedRoutineId', null);
+        $this->actingAs($user)->get(route('practice-routine'))->assertDontSee('Secret');
+        $this->actingAs($user)->get(route('practice-routine', $routine->id))->assertNotFound();
     }
 
     public function test_shared_routine_can_be_copied(): void

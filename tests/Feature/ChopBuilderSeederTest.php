@@ -6,36 +6,46 @@ use App\Models\Activity;
 use App\Models\Goal;
 use App\Models\Routine;
 use App\Models\RoutineItem;
-use Database\Seeders\FrankGambaleChopBuilderSeeder;
+use Database\Seeders\ChopBuilderSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class FrankGambaleChopBuilderSeederTest extends TestCase
+class ChopBuilderSeederTest extends TestCase
 {
     use RefreshDatabase;
 
     public function test_seeder_creates_shared_goal_with_alpha_tab_activities_idempotently(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
-        $goal = Goal::where('name', 'like', 'Frank Gambale%')->sole();
+        $goal = Goal::where('name', 'Chop Builder')->sole();
         $this->assertNull($goal->user_id);
         $this->assertGreaterThanOrEqual(7, $goal->activities->count());
         $this->assertTrue($goal->activities->every(fn (Activity $a) => $a->hasAlphaTab()));
     }
 
+    public function test_seeder_renames_legacy_goal_without_duplicating(): void
+    {
+        $legacy = Goal::factory()->create(['user_id' => null, 'name' => 'Frank Gambale – Chop Builder']);
+
+        $this->seed(ChopBuilderSeeder::class);
+
+        $this->assertSame($legacy->id, Goal::where('name', 'Chop Builder')->sole()->id);
+        $this->assertSame(0, Goal::where('name', 'Frank Gambale – Chop Builder')->count());
+    }
+
     public function test_activities_default_to_full_volume(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
-        $goal = Goal::where('name', 'like', 'Frank Gambale%')->sole();
+        $goal = Goal::where('name', 'Chop Builder')->sole();
         $this->assertTrue($goal->activities->every(fn (Activity $a) => $a->getAlphaTabSetting('default_volume') == 1));
     }
 
     public function test_round_seven_examples_two_and_six_get_a_two_bar_count_in(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $items = Routine::whereNull('user_id')->where('name', 'like', 'Chop Builder – Round 7:%')->sole()
             ->items()->with('activity')->orderBy('position')->get();
@@ -49,7 +59,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_round_nine_examples_three_five_and_seven_get_a_two_bar_count_in(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $items = Routine::whereNull('user_id')->where('name', 'like', 'Chop Builder – Round 9:%')->sole()
             ->items()->with('activity')->orderBy('position')->get();
@@ -60,7 +70,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_round_ten_example_one_ties_every_repeated_chord(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $tex = Activity::where('name', 'like', 'Round 10 – Example 1 (%')->sole()->widget_settings['alpha_tab']['tex'];
 
@@ -71,7 +81,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_round_ten_examples_two_and_three_get_a_two_bar_count_in(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $items = Routine::whereNull('user_id')->where('name', 'like', 'Chop Builder – Round 10:%')->sole()
             ->items()->with('activity')->orderBy('position')->get();
@@ -82,7 +92,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_round_ten_examples_loop_twice_in_the_routine(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $items = Routine::whereNull('user_id')->where('name', 'like', 'Chop Builder – Round 10:%')->sole()->items()->with('activity')->get();
 
@@ -96,7 +106,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_round_ten_example_two_plays_its_first_four_bars_twice(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $activity = Activity::where('name', 'like', 'Round 10 – Example 2%')->sole();
         $bars = array_values(array_filter(array_map('trim', explode('|', $activity->widget_settings['alpha_tab']['tex'])), fn ($bar) => $bar !== ''));
@@ -108,7 +118,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_round_seven_example_four_routine_item_is_eight_bars(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $item = Routine::whereNull('user_id')->where('name', 'like', 'Chop Builder – Round 7:%')->sole()
             ->items()->whereHas('activity', fn ($q) => $q->where('name', 'like', 'Round 7 – Example 4 (%'))->sole();
@@ -118,9 +128,9 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_round_four_examples_eight_onwards_move_to_round_eleven_after_round_ten(): void
     {
-        $stale = Activity::factory()->system()->create(['goal_id' => Goal::factory()->create(['user_id' => null, 'name' => 'Frank Gambale – Chop Builder'])->id, 'name' => 'Round 4 – Example 8 (Melodic Minor Modes - Mode 1: G Melodic Minor)']);
+        $stale = Activity::factory()->system()->create(['goal_id' => Goal::factory()->create(['user_id' => null, 'name' => 'Chop Builder'])->id, 'name' => 'Round 4 – Example 8 (Melodic Minor Modes - Mode 1: G Melodic Minor)']);
 
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $this->assertSame('Round 11 – Example 1 (Melodic Minor Modes - Mode 1: G Melodic Minor)', $stale->fresh()->name);
         $this->assertSame(0, Activity::where('name', 'like', 'Round 4 – Example 8%')->count());
@@ -136,7 +146,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_round_five_examples_one_to_four_start_with_an_eighth_note_version(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         foreach ([1 => [1, 4, 24], 2 => [1, 4, 24], 3 => [2, 8, 24], 4 => [2, 4, 32]] as $number => [$eighthCycles, $sixteenthCycles, $bars]) {
             $tex = Activity::where('name', 'like', "Round 5 – Example {$number} (%")->sole()->widget_settings['alpha_tab']['tex'];
@@ -150,7 +160,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_triplet_exercises_have_twelve_notes_per_bar(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $tex = Activity::where('name', 'Round 1 – Example 1 (Key of C)')->sole()->widget_settings['alpha_tab']['tex'];
 
@@ -160,8 +170,8 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_seeder_creates_one_shared_routine_per_round_looping_each_exercise_to_about_sixteen_bars(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $routines = Routine::whereNull('user_id')->where('name', 'like', 'Chop Builder – Round%')->get();
         $this->assertGreaterThanOrEqual(10, $routines->count());
@@ -179,7 +189,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_round_one_uses_eight_bars_for_examples_six_and_seven_and_round_two_repeats_six_to_eight(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $round1 = Routine::whereNull('user_id')->where('name', 'like', 'Chop Builder – Round 1:%')->sole()
             ->items()->with('activity')->orderBy('position')->get();
@@ -195,7 +205,7 @@ class FrankGambaleChopBuilderSeederTest extends TestCase
 
     public function test_routines_follow_round_table_with_120_bpm(): void
     {
-        $this->seed(FrankGambaleChopBuilderSeeder::class);
+        $this->seed(ChopBuilderSeeder::class);
 
         $this->assertTrue(Routine::whereNull('user_id')->where('name', 'Chop Builder – Round 9: Legato')->exists());
         $this->assertTrue(Routine::whereNull('user_id')->where('name', 'Chop Builder – Round 10: Cool Down')->exists());

@@ -1,6 +1,6 @@
 <div>
     <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {{-- Flash messages --}}
             @if (session()->has('message'))
@@ -52,34 +52,80 @@
                     </button>
                     <button wire:click="cancelSelection"
                         class="w-full mt-3 px-6 py-2 text-gray-600 dark:text-gray-300 hover:underline">
-                        Back to activities
+                        Back to list
                     </button>
                 </div>
             @elseif (!$timerActive)
-                {{-- Activity cards --}}
-                <div class="mb-6">
-                    <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Choose an Activity</h1>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Choose an activity, then press Start Timer
-                        to begin a 1-minute practice session.</p>
-                </div>
-
-                @if ($activities->isEmpty())
-                    <div class="text-center py-16 text-gray-500 dark:text-gray-400">
-                        No activities available yet.
+                @if (! $goal)
+                    {{-- Goal cards --}}
+                    <div class="mb-6">
+                        <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Choose a Goal</h1>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Pick a goal to see its activities.</p>
                     </div>
+
+                    @if ($goals->isEmpty())
+                        <div class="text-center py-16 text-gray-500 dark:text-gray-400">
+                            No goals available yet.
+                        </div>
+                    @else
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            @foreach ($goals as $availableGoal)
+                                <a href="{{ route('home.goal', $availableGoal->id) }}" wire:navigate wire:key="goal-{{ $availableGoal->id }}"
+                                    class="text-left p-5 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                                    <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 truncate">
+                                        {{ $availableGoal->name }}
+                                    </h3>
+                                    @if ($availableGoal->description)
+                                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 line-clamp-2">
+                                            {{ $availableGoal->description }}
+                                        </p>
+                                    @endif
+                                    <p class="mt-3 text-xs text-blue-600 dark:text-blue-400">
+                                        {{ trans_choice('{1} :count activity|[2,*] :count activities', $availableGoal->activities_count) }}
+                                    </p>
+                                </a>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    @if ($routines->isNotEmpty())
+                        {{-- Routine cards --}}
+                        <div class="mt-16 mb-6">
+                            <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Choose a Routine</h2>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Or pick a ready-made routine to practise.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            @foreach ($routines as $availableRoutine)
+                                <a href="{{ route('practice-routine', ['routine' => $availableRoutine->id]) }}" wire:navigate
+                                    class="block text-left p-5 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                                    <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 truncate">
+                                        {{ $availableRoutine->name }}
+                                    </h3>
+                                    <p class="mt-3 text-xs text-blue-600 dark:text-blue-400">
+                                        {{ trans_choice('{1} :count item|[0,*] :count items', $availableRoutine->items_count) }}
+                                    </p>
+                                </a>
+                            @endforeach
+                        </div>
+                    @endif
                 @else
+                    {{-- Activity cards --}}
+                    <div class="mb-6">
+                        <a href="{{ route('home') }}" wire:navigate
+                            class="text-sm text-blue-600 dark:text-blue-400 hover:underline">&larr; Back to goals</a>
+                        <h1 class="mt-2 text-2xl font-semibold text-gray-900 dark:text-gray-100">{{ $goal->name }}</h1>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Choose an activity, then press Start Timer
+                            to begin a 1-minute practice session.</p>
+                    </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         @foreach ($activities as $activity)
                             <button wire:click="selectActivity({{ $activity->id }})"
                                 class="text-left p-5 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                                 <div class="flex items-start justify-between">
                                     <div class="flex-1 min-w-0">
-                                        <p
-                                            class="text-xs font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide truncate">
-                                            {{ $activity->goal->name ?? '—' }}
-                                        </p>
-                                        <h3
-                                            class="mt-1 text-base font-semibold text-gray-900 dark:text-gray-100 truncate">
+                                        <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 truncate">
                                             {{ $activity->name }}
                                         </h3>
                                         @if ($activity->description)

@@ -7,7 +7,7 @@ use App\Models\Goal;
 use App\Models\Routine;
 use Illuminate\Database\Seeder;
 
-class FrankGambaleChopBuilderSeeder extends Seeder
+class ChopBuilderSeeder extends Seeder
 {
     private const DEFAULT_TEMPO = 120;
 
@@ -82,8 +82,12 @@ class FrankGambaleChopBuilderSeeder extends Seeder
 
     public function run(): void
     {
+        Goal::whereNull('user_id')
+            ->where('name', 'Frank Gambale – Chop Builder')
+            ->update(['name' => 'Chop Builder']);
+
         $goal = Goal::firstOrCreate(
-            ['user_id' => null, 'name' => 'Frank Gambale – Chop Builder'],
+            ['user_id' => null, 'name' => 'Chop Builder'],
             ['description' => 'Exercises from Frank Gambale\'s Chop Builder – The Ultimate Guitar Workout.'],
         );
 

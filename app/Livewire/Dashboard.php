@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Enums\WidgetType;
 use App\Livewire\Concerns\HasTimerMode;
 use App\Models\Activity;
+use App\Support\ListCache;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -136,16 +137,7 @@ class Dashboard extends Component
             ->take(10)
             ->get();
 
-        $activities = Activity::with('goal')
-            ->select('activities.*')
-            ->join('goals', 'activities.goal_id', '=', 'goals.id')
-            ->where(function ($q) use ($user) {
-                $q->where('activities.user_id', $user->id)
-                    ->orWhereNull('activities.user_id');
-            })
-            ->orderBy('goals.name')
-            ->orderBy('activities.name')
-            ->get();
+        $activities = ListCache::activitiesForUser($user->id);
 
         return view('livewire.dashboard', [
             'recentEntries' => $recentEntries,

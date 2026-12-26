@@ -1,6 +1,6 @@
 <div>
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">
                     <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Manage Activities</h1>
@@ -76,13 +76,26 @@
                                                 placeholder="\tuning E4 B3 G3 D3 A2 E2
 \staff{score tabs}
 :8 1.6 2.6 3.6 4.6 | 1.6 2.6 3.6 4.6"></textarea>
+                                            <div x-data="alphaTexFileImport($wire)" class="mt-2">
+                                                <label class="text-xs text-gray-600 dark:text-gray-400">Or import a score file
+                                                    (Guitar Pro .gp3/.gp4/.gp5/.gp or MusicXML .xml) &ndash; replaces the code above</label>
+                                                <p class="text-xs text-gray-600 dark:text-gray-400">No file yet? Write the notes in
+                                                    <a href="https://www.tuxguitar.app/" target="_blank" rel="noopener noreferrer"
+                                                        class="underline text-indigo-600 dark:text-indigo-400">TuxGuitar</a> (free, desktop) or
+                                                    <a href="https://flat.io/" target="_blank" rel="noopener noreferrer"
+                                                        class="underline text-indigo-600 dark:text-indigo-400">Flat.io</a> (browser), then export and upload it here.</p>
+                                                <input type="file" accept=".gp3,.gp4,.gp5,.gp,.xml,.musicxml" x-on:change="pick($event)"
+                                                    class="mt-1 block w-full text-sm text-gray-700 dark:text-gray-300">
+                                                <p x-show="loading" class="text-xs text-gray-600 dark:text-gray-400">Converting...</p>
+                                                <p x-show="error" x-text="error" class="text-sm text-red-500"></p>
+                                            </div>
                                             @error('alphaTabTex')
                                                 <span class="text-red-500 text-sm">{{ $message }}</span>
                                             @enderror
                                         </div>
 
-                                        <!-- Default Tempo, Volume, Time Signature -->
-                                        <div class="grid grid-cols-3 gap-4">
+                                        <!-- Default Tempo, Volume -->
+                                        <div class="grid grid-cols-2 gap-4">
                                             <div>
                                                 <label class="text-sm text-gray-700 dark:text-gray-300">Default
                                                     Tempo</label>
@@ -96,17 +109,6 @@
                                                 <input wire:model.live="alphaTabVolume" type="range" min="0"
                                                     max="1" step="0.01" class="mt-1 w-full">
                                                 <span class="text-xs">{{ intval($alphaTabVolume * 100) }}%</span>
-                                            </div>
-                                            <div>
-                                                <label class="text-sm text-gray-700 dark:text-gray-300">Default Time
-                                                    Sig.</label>
-                                                <select wire:model.live="alphaTabTimeSignature"
-                                                    class="mt-1 block w-full border rounded px-2 py-1 dark:bg-gray-600 dark:text-white text-sm">
-                                                    <option value="2/4">2/4</option>
-                                                    <option value="3/4">3/4</option>
-                                                    <option value="4/4">4/4</option>
-                                                    <option value="6/8">6/8</option>
-                                                </select>
                                             </div>
                                         </div>
                                     </div>
@@ -229,14 +231,27 @@
                                                                             placeholder="\tuning E4 B3 G3 D3 A2 E2
 \staff{score tabs}
 :8 1.6 2.6 3.6 4.6 | 1.6 2.6 3.6 4.6"></textarea>
+                                                                        <div x-data="alphaTexFileImport($wire)" class="mt-2">
+                                                                            <label class="text-xs text-gray-600 dark:text-gray-400">Or import a score file
+                                                                                (Guitar Pro .gp3/.gp4/.gp5/.gp or MusicXML .xml) &ndash; replaces the code above</label>
+                                                                            <p class="text-xs text-gray-600 dark:text-gray-400">No file yet? Write the notes in
+                                                                                <a href="https://www.tuxguitar.app/" target="_blank" rel="noopener noreferrer"
+                                                                                    class="underline text-indigo-600 dark:text-indigo-400">TuxGuitar</a> (free, desktop) or
+                                                                                <a href="https://flat.io/" target="_blank" rel="noopener noreferrer"
+                                                                                    class="underline text-indigo-600 dark:text-indigo-400">Flat.io</a> (browser), then export and upload it here.</p>
+                                                                            <input type="file" accept=".gp3,.gp4,.gp5,.gp,.xml,.musicxml" x-on:change="pick($event)"
+                                                                                class="mt-1 block w-full text-sm text-gray-700 dark:text-gray-300">
+                                                                            <p x-show="loading" class="text-xs text-gray-600 dark:text-gray-400">Converting...</p>
+                                                                            <p x-show="error" x-text="error" class="text-sm text-red-500"></p>
+                                                                        </div>
                                                                         @error('alphaTabTex')
                                                                             <span
                                                                                 class="text-red-500 text-sm">{{ $message }}</span>
                                                                         @enderror
                                                                     </div>
 
-                                                                    <!-- Default Tempo, Volume, Time Signature -->
-                                                                    <div class="grid grid-cols-3 gap-4">
+                                                                    <!-- Default Tempo, Volume -->
+                                                                    <div class="grid grid-cols-2 gap-4">
                                                                         <div>
                                                                             <label
                                                                                 class="text-sm text-gray-700 dark:text-gray-300">Default
@@ -256,19 +271,6 @@
                                                                                 class="mt-1 w-full">
                                                                             <span
                                                                                 class="text-xs">{{ intval($alphaTabVolume * 100) }}%</span>
-                                                                        </div>
-                                                                        <div>
-                                                                            <label
-                                                                                class="text-sm text-gray-700 dark:text-gray-300">Default
-                                                                                Time Sig.</label>
-                                                                            <select
-                                                                                wire:model.live="alphaTabTimeSignature"
-                                                                                class="mt-1 block w-full border rounded px-2 py-1 dark:bg-gray-600 dark:text-white text-sm">
-                                                                                <option value="2/4">2/4</option>
-                                                                                <option value="3/4">3/4</option>
-                                                                                <option value="4/4">4/4</option>
-                                                                                <option value="6/8">6/8</option>
-                                                                            </select>
                                                                         </div>
                                                                     </div>
                                                                 </div>

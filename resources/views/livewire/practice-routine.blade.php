@@ -1,6 +1,6 @@
 <div>
     <div class="py-8">
-        <div class="mx-auto sm:px-6 lg:px-8 space-y-6">
+        <div class="mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
             @if (session()->has('message'))
                 <div class="px-4 py-3 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-lg">
@@ -95,6 +95,7 @@
                 <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
                     <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Practice Routine</h1>
 
+                    @auth
                     <form wire:submit="createRoutine" class="flex gap-2 mb-4">
                         <input wire:model="newRoutineName" type="text" placeholder="New routine name"
                             class="flex-1 border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-600 dark:text-white">
@@ -104,17 +105,18 @@
                     @error('newRoutineName')
                         <p class="text-sm text-red-600 mb-2">{{ $message }}</p>
                     @enderror
+                    @endauth
 
                     <div class="flex flex-wrap gap-2">
                         @forelse ($routines as $r)
                             <div class="flex items-center" wire:key="routine-{{ $r->id }}">
-                                <button wire:click="selectRoutine({{ $r->id }})"
+                                <a href="{{ route('practice-routine', $r->id) }}" wire:navigate
                                     class="px-3 py-1 {{ $r->isShared() ? 'rounded-md' : 'rounded-l-md' }} border {{ $selectedRoutineId === $r->id ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600' }}">
                                     {{ $r->name }}
                                     @if ($r->isShared())
                                         <span class="ml-1 text-xs opacity-70">(shared)</span>
                                     @endif
-                                </button>
+                                </a>
                                 @unless ($r->isShared())
                                     <button wire:click="deleteRoutine({{ $r->id }})"
                                         wire:confirm="Delete this routine?"
@@ -131,7 +133,7 @@
                     <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4">
                         <div class="flex items-center justify-between">
                             <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ $routine->name }}</h2>
-                            @if ($routine->isShared())
+                            @if ($routine->isShared() && auth()->check())
                                 <button wire:click="copyRoutine({{ $routine->id }})"
                                     class="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-md text-sm text-gray-700 dark:text-gray-300">Copy
                                     to my routines</button>
@@ -273,9 +275,9 @@
                                     activity</button>
                             @endunless
                             @if ($items->isNotEmpty())
-                                <label class="flex items-center gap-1 text-sm text-gray-700">Tempo
-                                    <input type="number" wire:model="tempoPercent" min="25" max="200" step="5"
-                                        class="w-20 rounded-md border-gray-300 text-sm">%</label>
+                                <label class="flex items-center gap-1 text-sm text-gray-700 dark:text-gray-300">Tempo
+                                    <input type="number" wire:model="startTempo" min="20" max="300" step="1"
+                                        class="w-20 rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-600 dark:text-white text-sm">bpm</label>
                                 <button wire:click="startRoutine"
                                     class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">Start
                                     routine</button>

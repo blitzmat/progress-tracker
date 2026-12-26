@@ -39,7 +39,13 @@ class PracticeRoutine extends Component
     public ?string $editingTimeSignature = null;
 
     // Run state
-    public int $tempoPercent = 100;
+    public ?int $startTempo = null;
+
+    #[Locked]
+    public ?int $startTempoRoutineId = null;
+
+    #[Locked]
+    public bool $startTempoEdited = false;
 
     public bool $running = false;
 
@@ -69,29 +75,40 @@ class PracticeRoutine extends Component
 
     public function createRoutine(): void
     {
+        if (! Auth::check()) {
+            return;
+        }
+
         $this->validate(['newRoutineName' => 'required|string|max:100']);
 
         $routine = Auth::user()->routines()->create(['name' => $this->newRoutineName]);
 
         $this->newRoutineName = '';
         $this->selectedRoutineId = $routine->id;
+        $this->redirectRoute('practice-routine', ['routine' => $routine->id], navigate: true);
     }
 
-    public function selectRoutine(int $id): void
+    public function mount(?int $routine = null): mixed
     {
-        if ($this->running) {
-            return;
+        $legacy = request()->query('routine');
+
+        if ($routine === null && $legacy !== null && ctype_digit((string) $legacy)) {
+            return $this->redirectRoute('practice-routine', ['routine' => (int) $legacy], navigate: true);
         }
 
-        $this->selectedRoutineId = $this->findViewableRoutine($id)?->id;
-        $this->cancelEditItem();
+        if ($routine !== null) {
+            abort_unless($this->findViewableRoutine($routine), 404);
+            $this->selectedRoutineId = $routine;
+        }
+
+        return null;
     }
 
     public function copyRoutine(int $id): void
     {
         $source = $this->findViewableRoutine($id);
 
-        if (! $source || $this->running) {
+        if (! $source || $this->running || ! Auth::check()) {
             return;
         }
 
@@ -102,8 +119,8 @@ class PracticeRoutine extends Component
         }
 
         $this->selectedRoutineId = $copy->id;
-        $this->cancelEditItem();
         session()->flash('message', 'Routine copied to your routines.');
+        $this->redirectRoute('practice-routine', ['routine' => $copy->id], navigate: true);
     }
 
     public function deleteRoutine(int $id): void
@@ -113,6 +130,7 @@ class PracticeRoutine extends Component
         if ($this->selectedRoutineId === $id) {
             $this->selectedRoutineId = null;
             $this->cancelEditItem();
+            $this->redirectRoute('practice-routine', navigate: true);
         }
     }
 
@@ -229,6 +247,11 @@ class PracticeRoutine extends Component
         }
     }
 
+    public function updatedStartTempo(): void
+    {
+        $this->startTempoEdited = true;
+    }
+
     public function startRoutine(): void
     {
         $routine = $this->selectedRoutine();
@@ -239,9 +262,12 @@ class PracticeRoutine extends Component
 
         $this->cancelEditItem();
 
-        $percent = max(25, min(200, $this->tempoPercent));
+        // an untouched field keeps each item's own tempo; an edited value applies to every item
+        $override = $this->startTempoEdited && $this->startTempo
+            ? max(20, min(300, $this->startTempo))
+            : null;
 
-        $this->routineSegments = $this->runItems()->map(function (RoutineItem $item) use ($percent): array {
+        $this->routineSegments = $this->runItems()->map(function (RoutineItem $item) use ($override): array {
             $activity = $item->activity;
 
             return [
@@ -249,7 +275,7 @@ class PracticeRoutine extends Component
                 'name' => $activity->name,
                 'tex' => (string) $activity->getAlphaTabSetting('tex', ''),
                 'bars' => $item->bars,
-                'tempo' => max(20, (int) round((int) ($item->tempo ?: $activity->getAlphaTabSetting('default_tempo', 120)) * $percent / 100)),
+                'tempo' => $override ?? (int) ($item->tempo ?: $activity->getAlphaTabSetting('default_tempo', 120)),
                 'time_signature' => (string) ($item->time_signature ?: $activity->getAlphaTabSetting('default_time_signature', '4/4')),
                 'volume' => (float) $activity->getAlphaTabSetting('default_volume', 0.5),
                 'count_in_bars' => max(0, (int) $item->count_in_bars),
@@ -281,14 +307,16 @@ class PracticeRoutine extends Component
 
         $this->completedSegments[] = $index;
 
-        try {
-            Auth::user()->entries()->create([
-                'activity_id' => $segment['activity_id'],
-                'duration' => RoutineItem::minutesForBars($segment['bars'], $segment['time_signature'], $segment['tempo']),
-                'date' => now()->format('Y-m-d'),
-            ]);
-        } catch (\Exception $e) {
-            session()->flash('error', 'Failed to save session: '.$e->getMessage());
+        if (Auth::check()) {
+            try {
+                Auth::user()->entries()->create([
+                    'activity_id' => $segment['activity_id'],
+                    'duration' => RoutineItem::minutesForBars($segment['bars'], $segment['time_signature'], $segment['tempo']),
+                    'date' => now()->format('Y-m-d'),
+                ]);
+            } catch (\Exception $e) {
+                session()->flash('error', 'Failed to save session: '.$e->getMessage());
+            }
         }
 
         if (count($this->completedSegments) === count($this->routineSegments)) {
@@ -316,22 +344,24 @@ class PracticeRoutine extends Component
      */
     protected function findViewableRoutine(int $id): ?Routine
     {
-        $user = Auth::user();
-
         return Routine::whereKey($id)
-            ->where(function ($q) use ($user) {
-                $q->where('user_id', $user->id)->orWhereNull('user_id');
+            ->where(function ($q) {
+                $q->where('user_id', Auth::id())->orWhereNull('user_id');
             })
             ->first();
     }
 
     protected function findRoutine(int $id): ?Routine
     {
-        return Auth::user()->routines()->find($id);
+        return Auth::user()?->routines()->find($id);
     }
 
     protected function findItem(int $itemId): ?RoutineItem
     {
+        if (! Auth::check()) {
+            return null;
+        }
+
         return RoutineItem::whereKey($itemId)
             ->whereIn('routine_id', Auth::user()->routines()->select('id'))
             ->first();
@@ -350,19 +380,36 @@ class PracticeRoutine extends Component
      */
     protected function availableActivities(): \Illuminate\Database\Eloquent\Collection
     {
-        $user = Auth::user();
-
         return Activity::with('goal')
-            ->where(function ($q) use ($user) {
-                $q->where('user_id', $user->id)->orWhereNull('user_id');
+            ->where(function ($q) {
+                $q->where('user_id', Auth::id())->orWhereNull('user_id');
             })
             ->orderBy('name')
             ->get();
     }
 
+    /**
+     * Tempo of the first item, which pre-fills the start tempo.
+     */
+    protected function defaultTempo(): int
+    {
+        $first = $this->runItems()->first();
+
+        return (int) ($first?->tempo ?: $first?->activity->getAlphaTabSetting('default_tempo', 120) ?: 120);
+    }
+
     public function render(): View
     {
         $routine = $this->selectedRoutine();
+
+        if ($this->startTempoRoutineId !== $this->selectedRoutineId) {
+            $this->startTempoRoutineId = $this->selectedRoutineId;
+            $this->startTempoEdited = false;
+        }
+
+        if (! $this->startTempoEdited) {
+            $this->startTempo = $routine ? $this->defaultTempo() : null;
+        }
 
         return view('livewire.practice-routine', [
             'routines' => Routine::where(function ($q) {

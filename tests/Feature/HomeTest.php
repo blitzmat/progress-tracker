@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Livewire\Home;
 use App\Models\Activity;
+use App\Models\Goal;
+use App\Models\Routine;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -29,15 +31,107 @@ class HomeTest extends TestCase
         $response->assertOk();
     }
 
-    public function test_home_page_displays_system_activities(): void
+    public function test_home_page_lists_goals_with_system_activities(): void
     {
-        $systemActivity = Activity::factory()->system()->create(['name' => 'Guitar Scales']);
-        $userActivity = Activity::factory()->create(['name' => 'Private Activity']);
+        $shared = Goal::factory()->create(['user_id' => null, 'name' => 'Shared Goal']);
+        Activity::factory()->system()->create(['goal_id' => $shared->id, 'name' => 'Guitar Scales']);
+        Activity::factory()->create(['name' => 'Private Activity', 'goal_id' => Goal::factory()->create(['name' => 'Private Goal'])->id]);
 
-        $response = $this->get('/');
+        $this->get('/')
+            ->assertSee('Choose a Goal')
+            ->assertSee('Shared Goal')
+            ->assertDontSee('Private Goal')
+            ->assertDontSee('Guitar Scales');
+    }
 
-        $response->assertSee('Guitar Scales');
-        $response->assertDontSee('Private Activity');
+    public function test_selecting_a_goal_shows_only_its_activities(): void
+    {
+        $goalA = Goal::factory()->create(['user_id' => null, 'name' => 'Goal A']);
+        $goalB = Goal::factory()->create(['user_id' => null, 'name' => 'Goal B']);
+        Activity::factory()->system()->create(['goal_id' => $goalA->id, 'name' => 'Scales']);
+        Activity::factory()->system()->create(['goal_id' => $goalB->id, 'name' => 'Arpeggios']);
+        Activity::factory()->create(['goal_id' => $goalA->id, 'name' => 'Private Activity']);
+
+        $this->get(route('home.goal', $goalA->id))
+            ->assertSee('Scales')
+            ->assertDontSee('Arpeggios')
+            ->assertDontSee('Private Activity')
+            ->assertSee(route('home'), false);
+
+        $this->get('/')
+            ->assertSee(route('home.goal', $goalA->id), false)
+            ->assertSee('Choose a Goal');
+    }
+
+    public function test_goal_activities_are_sorted_naturally(): void
+    {
+        $goal = Goal::factory()->create(['user_id' => null]);
+        foreach (['Round 10', 'Round 2', 'Round 1'] as $name) {
+            Activity::factory()->system()->create(['goal_id' => $goal->id, 'name' => $name]);
+        }
+
+        $this->get('/goal/'.$goal->id)->assertSeeInOrder(['Round 1', 'Round 2', 'Round 10']);
+    }
+
+    public function test_home_page_lists_shared_routines_linking_to_the_routine_page(): void
+    {
+        $shared = Routine::factory()->system()->create(['name' => 'Shared Warm up']);
+        Routine::factory()->create(['name' => 'Private Routine']);
+
+        $this->get('/')
+            ->assertSee('Choose a Routine')
+            ->assertSee('Shared Warm up')
+            ->assertDontSee('Private Routine')
+            ->assertSee(route('practice-routine', ['routine' => $shared->id]), false);
+    }
+
+    public function test_dark_mode_toggle_is_rendered(): void
+    {
+        $this->get('/')->assertSee('data-theme-toggle', false);
+    }
+
+    public function test_goal_can_be_deep_linked_via_path(): void
+    {
+        $goal = Goal::factory()->create(['user_id' => null, 'name' => 'Goal A']);
+        Activity::factory()->system()->create(['goal_id' => $goal->id, 'name' => 'Scales']);
+
+        $this->get('/goal/'.$goal->id)->assertSee('Scales')->assertSee('Back to goals');
+    }
+
+    public function test_invalid_goal_returns_not_found(): void
+    {
+        $private = Goal::factory()->create();
+        Activity::factory()->create(['goal_id' => $private->id]);
+
+        $this->get('/goal/'.$private->id)->assertNotFound();
+        $this->get('/goal/999999')->assertNotFound();
+    }
+
+    public function test_legacy_query_string_redirects_to_goal_path(): void
+    {
+        $goal = Goal::factory()->create(['user_id' => null]);
+        Activity::factory()->system()->create(['goal_id' => $goal->id]);
+
+        $this->get('/?goal='.$goal->id)->assertRedirect(route('home.goal', $goal->id));
+    }
+
+    public function test_navigation_hides_authenticated_links_from_guests(): void
+    {
+        $this->get('/')
+            ->assertDontSee(route('goals.index'))
+            ->assertDontSee(route('activities.index'))
+            ->assertDontSee(route('dashboard'))
+            ->assertDontSee(route('practice-routine'))
+            ->assertSee(route('login'));
+    }
+
+    public function test_navigation_shows_links_to_authenticated_users_and_logo_goes_home(): void
+    {
+        $this->actingAs(User::factory()->create())->get('/')
+            ->assertSee(route('goals.index'))
+            ->assertSee(route('activities.index'))
+            ->assertSee(route('dashboard'))
+            ->assertSee('<a href="'.route('home').'"', false);
     }
 
     public function test_selecting_activity_makes_timer_ready_without_starting(): void

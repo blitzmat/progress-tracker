@@ -21,7 +21,5 @@ class DatabaseSeeder extends Seeder
             'email' => 'blitzmat@gmail.com',
             'password' => bcrypt('blitzmat'),
         ]);
-        $this->call(GuitarMasterySeeder::class);
-        $this->call(GuitarWarmupExercisesSeeder::class);
     }
 }

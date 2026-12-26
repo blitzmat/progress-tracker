@@ -5,7 +5,10 @@ namespace App\Livewire;
 use App\Enums\WidgetType;
 use App\Livewire\Concerns\HasTimerMode;
 use App\Models\Activity;
+use App\Models\Goal;
+use App\Models\Routine;
 use App\Models\User;
+use App\Support\ListCache;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Livewire\Attributes\On;
@@ -14,6 +17,8 @@ use Livewire\Component;
 class Home extends Component
 {
     use HasTimerMode;
+
+    public ?int $selectedGoalId = null;
 
     public bool $timerActive = false;
 
@@ -39,6 +44,23 @@ class Home extends Component
     public float $alphaTabVolume = 0.5;
 
     public string $alphaTabTimeSignature = '4/4';
+
+    public function mount(?int $goal = null): mixed
+    {
+        if ($goal === null && request()->query('goal') !== null && ctype_digit((string) request()->query('goal'))) {
+            return $this->redirectRoute('home.goal', ['goal' => (int) request()->query('goal')], navigate: true);
+        }
+
+        if ($goal !== null) {
+            abort_unless(
+                Goal::whereHas('activities', fn ($q) => $q->whereNull('user_id'))->whereKey($goal)->exists(),
+                404
+            );
+            $this->selectedGoalId = $goal;
+        }
+
+        return null;
+    }
 
     public function selectActivity(int $id): void
     {
@@ -153,12 +175,30 @@ class Home extends Component
 
     public function render(): View
     {
-        $activities = Activity::whereNull('user_id')
-            ->with('goal')
-            ->orderBy('name')
-            ->get();
+        $goal = $this->selectedGoalId
+            ? Goal::whereHas('activities', fn ($q) => $q->whereNull('user_id'))->find($this->selectedGoalId)
+            : null;
+
+        $goals = $goal
+            ? collect()
+            : ListCache::sharedGoals();
+
+        $activities = $goal
+            ? $goal->activities()->whereNull('user_id')->get()->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)->values()
+            : collect();
+
+        $routines = $goal
+            ? collect()
+            : Routine::whereNull('user_id')
+                ->withCount('items')
+                ->get()
+                ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)
+                ->values();
 
         return view('livewire.home', [
+            'routines' => $routines,
+            'goal' => $goal,
+            'goals' => $goals,
             'activities' => $activities,
         ])->layout('layouts.app');
     }

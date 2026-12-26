@@ -25,7 +25,6 @@ class Activities extends Component
     public string $alphaTabTex = '';
     public int $alphaTabTempo = 120;
     public float $alphaTabVolume = 0.5;
-    public string $alphaTabTimeSignature = '4/4';
 
     protected $rules = [
         'name' => 'required|string|max:255',
@@ -56,6 +55,18 @@ class Activities extends Component
         ])->layout('layouts.app');
     }
 
+    /**
+     * The time signature a score starts in, taken from the first `\ts` in its alphaTex.
+     */
+    public static function timeSignatureFromTex(?string $tex, string $fallback = '4/4'): string
+    {
+        if (preg_match('/\\\\ts\s*\(?\s*(\d+)\s+(\d+)\s*\)?/', (string) $tex, $matches)) {
+            return $matches[1].'/'.$matches[2];
+        }
+
+        return $fallback;
+    }
+
     public function create()
     {
         $this->validate();
@@ -66,7 +77,7 @@ class Activities extends Component
                 'tex' => $this->alphaTabTex,
                 'default_tempo' => $this->alphaTabTempo,
                 'default_volume' => $this->alphaTabVolume,
-                'default_time_signature' => $this->alphaTabTimeSignature,
+                'default_time_signature' => self::timeSignatureFromTex($this->alphaTabTex),
             ];
         }
 
@@ -77,7 +88,7 @@ class Activities extends Component
             'widget_settings' => $widgetSettings,
         ]);
 
-        $this->reset(['name', 'description', 'goal_id', 'enableAlphaTab', 'alphaTabTex', 'alphaTabTempo', 'alphaTabVolume', 'alphaTabTimeSignature']);
+        $this->reset(['name', 'description', 'goal_id', 'enableAlphaTab', 'alphaTabTex', 'alphaTabTempo', 'alphaTabVolume']);
         session()->flash('message', 'Activity created successfully!');
     }
 
@@ -97,7 +108,6 @@ class Activities extends Component
         $this->alphaTabTex = $activity->getAlphaTabSetting('tex', '');
         $this->alphaTabTempo = $activity->getAlphaTabSetting('default_tempo', 120);
         $this->alphaTabVolume = $activity->getAlphaTabSetting('default_volume', 0.5);
-        $this->alphaTabTimeSignature = $activity->getAlphaTabSetting('default_time_signature', '4/4');
     }
 
     public function update()
@@ -119,7 +129,7 @@ class Activities extends Component
                 'tex' => $this->alphaTabTex,
                 'default_tempo' => $this->alphaTabTempo,
                 'default_volume' => $this->alphaTabVolume,
-                'default_time_signature' => $this->alphaTabTimeSignature,
+                'default_time_signature' => self::timeSignatureFromTex($this->alphaTabTex, (string) $activity->getAlphaTabSetting('default_time_signature', '4/4')),
             ];
         }
 
@@ -137,7 +147,7 @@ class Activities extends Component
     public function cancelEdit()
     {
         $this->reset(['editingActivityId', 'editingName', 'editingDescription', 'editingGoalId',
-                      'enableAlphaTab', 'alphaTabTex', 'alphaTabTempo', 'alphaTabVolume', 'alphaTabTimeSignature']);
+                      'enableAlphaTab', 'alphaTabTex', 'alphaTabTempo', 'alphaTabVolume']);
     }
 
     public function confirmDelete($activityId)

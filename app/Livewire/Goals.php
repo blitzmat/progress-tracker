@@ -2,19 +2,23 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\Goal;
+use App\Support\ListCache;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Component;
 
 class Goals extends Component
 {
     // Properties for form
     public $name;
+
     public $description;
 
     // Properties for editing
     public $editingGoalId = null;
+
     public $editingName;
+
     public $editingDescription;
 
     // Property for delete confirmation
@@ -30,13 +34,7 @@ class Goals extends Component
     {
         $user = Auth::user();
 
-        $goals = Goal::with('activities')
-            ->where(function ($q) use ($user) {
-                $q->where('user_id', $user->id)
-                  ->orWhereNull('user_id');
-            })
-            ->orderBy('name')
-            ->get();
+        $goals = ListCache::goalsForUser($user->id);
 
         return view('livewire.goals', [
             'goals' => $goals,
@@ -125,4 +123,3 @@ class Goals extends Component
         session()->flash('message', 'Goal deleted successfully!');
     }
 }
-
